@@ -128,8 +128,9 @@ For a long or jargon-heavy desk the owner would rather answer as a handful of pr
    `decidedBy` (the decision key; required for principle and rule), `deviates`, `recordedBy:"answer --assist (<model>)"`,
    and `reviewed:true` for every row the owner approved (one by one, or by "approve all"), so the answer goes to
    Applied instead of waiting in the desk's Auto-answered tab for a second review it already had. A row the owner did
-   not approve is not recorded at all. When the instance's `answer_question` does not offer `reviewed`, record the
-   answer without it and say in the report that those answers wait in Auto-answered for the owner's Accept.
+   not approve is not recorded at all. When the instance's `answer_question` does not offer `reviewed`, or refuses it
+   with `review-needs-person` (this token is one no person approved, such as one minted on the board), record the
+   answer again without it and say in the report that those answers wait in Auto-answered for the owner's Accept.
    Answers from earlier runs the owner approved but that still wait there are accepted with `review_question {key}`
    only when the owner asks for it in this run.
 7. **Report and persist**: `submit_doc` the report to `outputs/desk/reports/<the brief's stem>.md`, and
