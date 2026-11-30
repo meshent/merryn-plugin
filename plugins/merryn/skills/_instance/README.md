@@ -123,7 +123,8 @@ saved templates uses generic defaults. The templates themselves are REST only: `
 | tool | purpose | scope | REST |
 |---|---|---|---|
 | `list_open_questions` | every open question with what each one holds (unbounded) | read | `GET /items?kind=question&status=todo` (full items, default limit 1000, `limit` up to 5000) |
-| `answer_question` | record an answer with provenance; returns the items it held to todo | answer (admin implies it) | `POST /items/{key}/answer` |
+| `answer_question` | record an answer with provenance; returns the items it held to todo; `reviewed:true` records the owner's approval in the same write (refused `review-needs-person` for a token no person approved) | answer (admin implies it) | `POST /items/{key}/answer` |
+| `review_question` | accept a desk answer (by principle, rule or as filed) so it moves to Applied; optional `etag` refuses one changed since read (412) | admin, or answer through a person or a token a person approved | `POST /items/{key}/review` |
 | `reopen_question` | the veto: archive the answer, return the question to the desk, hold its items again | answer (admin implies it) | `POST /items/{key}/reopen` |
 | `desk_evaluate` | deterministic signals for one question: escalation categories hit, candidate decisions, similar and duplicate questions; decides nothing | read | `GET /desk/evaluate/{key}` |
 | `get_escalation_policy` | the categories that always go to a person (tenant default overlaid by the domain's) | read | `GET /escalation-policy`, `GET /domains/{id}/escalation-policy` |

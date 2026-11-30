@@ -156,7 +156,7 @@ runs: leases, the desk's escalation rules, the review gate and the *Invariants* 
 - **`--dry-run` is read-only.** It runs Steps 0–2 with reads only and prints what a real run would do, then
   stops. Allowed: `list_domains`, `get_domain`, `get_policy`, `list_open_questions`, `desk_evaluate`,
   `get_decision`, `list_decisions`, `list_active`, `list_items`, `get_item`, and the other read tools.
-  **Forbidden in dry-run:** `pull_work`, `claim`, `heartbeat`, `release`, `answer_question`, `reopen_question`,
+  **Forbidden in dry-run:** `pull_work`, `claim`, `heartbeat`, `release`, `answer_question`, `reopen_question`, `review_question`,
   `create_item`, `update_item`, `update_domain`, `append_event`, `submit_doc`, `open_change`; dispatching an
   agent; any git write. Nothing is recorded anywhere.
 
