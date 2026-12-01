@@ -6,11 +6,10 @@ the same pull request, and adds its entry here.
 
 ## 0.3.15: atomic checkout
 - The skills describe the instance's atomic checkout: of any number of sessions pulling or claiming one ticket at
-  once exactly one gets it. A re-claim renews a lease only when it proves it is the holder's (the same session label
-  and no different `externalSession`, or the `leaseId` the claim returned); an unlabelled re-claim is refused. Every
-  `lease-held`, even one naming the caller's own label, now means another session holds the ticket: stop, never
-  work it. Needs an instance with the atomic checkout (Mira's `lease.id` / `leaseId`); on an older one the wording
-  is still correct, only stricter than the instance.
+  once exactly one gets it, and the rest get `lease-held`. A re-claim renews a lease only on proof (the same session
+  label, or the `leaseToken` the claim returned); an unlabelled re-claim is refused. Every `lease-held` now means
+  another session holds the ticket: stop, never work it. A coordinator's label handover to a sibling is unchanged.
+  Needs an instance with the atomic checkout (Mira's `leaseToken`); on an older one the wording still holds.
 
 ## 0.3.14: assist answers go to Applied
 - `/merryn answer --assist` records every row the owner approved with `reviewed:true`, so the answer is reviewed in
