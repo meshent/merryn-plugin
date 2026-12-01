@@ -4,7 +4,7 @@ The `merryn` plugin's notable changes, newest first. The version is `plugins/mer
 This repository has no release train: each change that alters what the plugin does sets the next version there, in
 the same pull request, and adds its entry here.
 
-## 0.3.15: one holder per release train
+## 0.3.16: one holder per release train
 - The merryn skill gains *Release trains*: each project has at most one active train with exactly one holder, and
   only the holder dispatches it (through `dispatch_train`, never the Actions page), cuts or writes its split, merges a
   train fix into `release` (declared first with `train_write`) or records its outcome. A session that wants the next
@@ -16,6 +16,13 @@ the same pull request, and adds its entry here.
 - New verb `/merryn release [label] [--queue|--check]` (qualified `/merryn:release`): the one command to start a
   release. It asks Merryn, then opens the train or answers who holds the one in progress. The workflow needs no
   repository secret: its run proves itself with the one-time dispatch token, and Merryn passes its own address.
+
+## 0.3.15: atomic checkout
+- The skills describe the instance's atomic checkout: of any number of sessions pulling or claiming one ticket at
+  once exactly one gets it, and the rest get `lease-held`. A re-claim renews a lease only on proof (the same session
+  label, or the `leaseToken` the claim returned); an unlabelled re-claim is refused. Every `lease-held` now means
+  another session holds the ticket: stop, never work it. A coordinator's label handover to a sibling is unchanged.
+  Needs an instance with the atomic checkout (Mira's `leaseToken`); on an older one the wording still holds.
 
 ## 0.3.14: assist answers go to Applied
 - `/merryn answer --assist` records every row the owner approved with `reviewed:true`, so the answer is reviewed in

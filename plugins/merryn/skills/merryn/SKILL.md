@@ -226,8 +226,9 @@ A lane runs this plugin's worker loop on the one item you pulled for it, with th
 lane's session label: `/merryn:run <domain> --item <key> --session <label>` for a task,
 `/merryn:feature <key> --session <label>` for a feature, `/merryn:groom <domain> --item <key> --session <label>`
 for a design-tier item. Always the qualified `/merryn:<skill>` name: a bare one may reach a built-in or another
-installed plugin's skill, and with it a different instance. Its `claim` under that label is a heartbeat of the
-lease you pulled.
+installed plugin's skill, and with it a different instance. Its `claim` under that label renews the
+lease you pulled. Every claim that loses a concurrent race answers `lease-held`, which always means another
+session has the ticket; an unlabelled re-claim answers `held-by-you` (heartbeat it only if this session claimed it).
 
 **Gather the record first.** Before dispatching, `search_knowledge {q}` over the item's title, its key terms and
 the file paths it touches (narrowed by `domain` and `project`), `why {key}` for the item and its parent
