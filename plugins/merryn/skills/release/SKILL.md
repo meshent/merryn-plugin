@@ -7,6 +7,9 @@ description: "Start a Merryn project's release train, or be told one is in progr
 state every session shares: each project has at most one active release train, and only its holder drives it. The
 agent still runs the train (dispatch, fixes, proposal to the owner); Merryn only says who may.
 
+With `--check`, only ask and report: do step 2's reading, end with `ALREADY HOLDING`, `REJECTED` or `CLEAR`, and stop;
+open, queue, heartbeat or dispatch nothing, even when you hold the train.
+
 1. **Bind.** Resolve the project and connector as the merryn skill's *Step 0* does. Use your session label (the one you
    pass to `claim` and `heartbeat`); without one, stop and say so: a train is held by a session.
 2. **Ask Merryn, never guess.** `list_trains {active:true}` (the served `release` prompt also states it). Do not infer
@@ -17,7 +20,7 @@ agent still runs the train (dispatch, fixes, proposal to the owner); Merryn only
      holder with `train_message`, and end `QUEUED — position <n> behind <key>`. Otherwise end
      `REJECTED — <key> (<label>, <state>) in progress, held by <holder> since <openedAt>`, with its last run and open
      blockers. Never dispatch the workflow, cut or write its split, or merge a train fix while you do not hold it.
-   - **None active:** step 3 (with `--check`, end `CLEAR — no train in progress` and stop).
+   - **None active:** step 3.
 3. **Start it.** `open_train {label (default today's date, YYYY-MM-DD), session, repos, ref, split}`. Merryn answers
    the train (`STARTED — <key> held by <you>`), or `train-active` when another session opened one a moment before
    you: end `REJECTED` as above with the holder Merryn names.
