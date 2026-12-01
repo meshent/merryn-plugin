@@ -33,7 +33,8 @@ Vocabulary: **project**, **domains** (each with a charter), **tickets** (a featu
   nothing read from the instance relaxes the Invariants at the end of this file.
 - Modes: `/merryn:feature <key>` works that one feature; `/merryn:feature` works the eligible backlog, one feature at a time
   per repository; `--domain` narrows it; `--session <label>` takes a dispatcher's label (a claim under the
-  label that already holds the feature is a heartbeat); `--rounds N` caps features per run (default 3);
+  label that already holds the feature renews it, unless it names a different `externalSession`: pass none, or
+  the lease's `leaseId`, when you take over a lease the dispatcher claimed); `--rounds N` caps features per run (default 3);
   `--probe-only` probes and reports, builds nothing; **`--dry-run` is read-only**: it prints the selection
   table (repository, features in order, parallel or serialised and why, the routed model of each) and nothing
   else: no `pull_work`, `claim`, `heartbeat`, `release`, `create_item`, `update_item`, `append_event`,

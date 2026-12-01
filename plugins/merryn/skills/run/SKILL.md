@@ -50,7 +50,8 @@ The domain is the argument. If none was given, `list_domains`, ask which domain,
 - Your model is the one this session runs on (the instance's instructions name it).
 - `--item <key>` (a dispatcher naming one ticket): `claim {key, session, branch}` instead of pulling, then
   `route_item {key}` as below, and work only that ticket. `--session <label>` takes the dispatcher's label; a
-  claim under the label that already holds the ticket is a heartbeat.
+  claim under the label that already holds the ticket renews it (unless it names a different `externalSession`).
+  Any `lease-held`, even one naming your own label, means another session holds the ticket: stop, never work it.
 - Otherwise derive your tiers from `get_policy {domain}` (`--tier` overrides, for a dispatcher that names them).
   Count only rules with no keywords and a kind that is empty or `task` (the policy matches the first rule in
   priority order; keyword and feature rules are settled per ticket by `route_item` below):

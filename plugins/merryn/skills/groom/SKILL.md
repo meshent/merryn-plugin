@@ -24,7 +24,8 @@ Vocabulary: **project**, **domains** (each with a charter), **tickets**, **check
   "routed to <model>: <reason>", name that model in the handoff and stop; never work it, and never leave it
   held.
   Grooming the rest of the queue is left to a run without `--item`. `--session <label>` takes the dispatcher's
-  label; a claim under the label that already holds the ticket is a heartbeat. Without `--session`, use a
+  label; a claim under the label that already holds the ticket renews it (unless it names a different
+  `externalSession`; `lease-held` naming your own label means another session holds it: stop). Without `--session`, use a
   label of your own (e.g. `groom-<domain>-<yyyymmdd-hhmm>`) and the same label on every later call.
 - If MCP is unavailable, use the REST twin (`${CLAUDE_PLUGIN_ROOT}/skills/_instance/README.md`). The token never
   goes on a command line: pipe the header to curl on stdin, written by the shell's built-in `printf` from the
