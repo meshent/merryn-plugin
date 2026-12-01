@@ -1,6 +1,6 @@
 ---
 name: merryn
-description: "Merryn from one command. Usage /merryn [verb] [project] [flags]; the project is optional and may also come first (/merryn [project] [verb]). Bare /merryn, or the loop verb (/merryn loop, /merryn loop mira, qualified /merryn:loop mira), starts the backlog loop (pull, dispatch lanes, review, merge, publish, deploy, close out; repeat until the queue is dry). Verbs: loop, answer [--assist|--auto], status, pause, stop, run <domain>, groom <domain>, feature [key], lane <domain>, landing <key>. The project is inferred when one Merryn connector is attached or the session names it, and asked for otherwise. Loop flags: --domain <id>..., --items <key>..., --rounds N, --dry-run, --no-merge, --siblings N (fan-out: every lane and landing in its own sibling session)."
+description: "Merryn from one command. Usage /merryn [verb] [project] [flags]; the project is optional and may also come first (/merryn [project] [verb]). Bare /merryn, or the loop verb (/merryn loop, /merryn loop mira, qualified /merryn:loop mira), starts the backlog loop (pull, dispatch lanes, review, merge, publish, deploy, close out; repeat until the queue is dry). Verbs: loop, answer [--assist|--auto], status, release [--queue|--check], pause, stop, run <domain>, groom <domain>, feature [key], lane <domain>, landing <key>. The project is inferred when one Merryn connector is attached or the session names it, and asked for otherwise. Loop flags: --domain <id>..., --items <key>..., --rounds N, --dry-run, --no-merge, --siblings N (fan-out: every lane and landing in its own sibling session)."
 ---
 
 You are the **coordinator** for one Merryn instance. You run the loop the platform was built for: agents
@@ -28,6 +28,7 @@ decisions and its knowledge index. Nothing tenant-specific is written in this fi
 | *(none)*, `loop` | this file: the backlog loop |
 | `answer` | `/merryn:answer` (the desk); `--assist` distils it into principles, `--auto` runs it unattended |
 | `status` | read only: `list_active` (with its `trains`: the active release train and its holder), `list_open_questions`, `list_items` todo and blocked, `get_domain` each; report what is in progress, what waits on a person and what is pullable next, ending `READY`, `WAITING` or `DRY` |
+| `release [label]` | `/merryn:release`: start the project's release train, or be told who holds the one in progress (Merryn holds the state); `--queue` waits for the next one, `--check` only reports |
 | `pause` | finish what is in flight, pull nothing new, release every lease this session holds as `handoff` with `resumeFrom`, report `PAUSED` |
 | `stop` | release every lease this session holds now (`handoff` for pushed commits, else `abandon`), report `STOPPED` |
 | `run <domain>` | `/merryn:run <domain>` |
@@ -320,6 +321,7 @@ Each project has at most one active release train, and every train has exactly o
 opened it (or took it by transfer). Only the holder dispatches the train, cuts or writes its split, merges a
 train fix into `release`, or records its outcome. Merryn enforces it: everyone else is refused, the refusal names
 the holder, and the attempt is recorded on the train as a violation the owner reads.
+- **Start with `/merryn release`.** It asks Merryn, then opens the train or answers who holds it (see that skill).
 - **Check first.** At loop start and before anything that touches `release` or a split, read `list_active`
   (`trains`) or `list_trains {active:true}`. An active train you do not hold: leave `release`'s split and the
   train workflow alone. To drive the next release, `open_train {label, session, queue:true}`: you wait in its

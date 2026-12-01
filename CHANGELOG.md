@@ -13,6 +13,9 @@ the same pull request, and adds its entry here.
 - `/merryn:lane` never holds a train, and works a `train-blocker` item only under its own lease; `/merryn:landing`
   hands a change into a train's split to its holder rather than to the coordinator's merge.
 - The instance contract lists the twelve train tools and states the invariant.
+- New verb `/merryn release [label] [--queue|--check]` (qualified `/merryn:release`): the one command to start a
+  release. It asks Merryn, then opens the train or answers who holds the one in progress. The workflow needs no
+  repository secret: its run proves itself with the one-time dispatch token, and Merryn passes its own address.
 
 ## 0.3.14: assist answers go to Applied
 - `/merryn answer --assist` records every row the owner approved with `reviewed:true`, so the answer is reviewed in
