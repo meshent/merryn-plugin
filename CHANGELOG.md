@@ -4,6 +4,16 @@ The `merryn` plugin's notable changes, newest first. The version is `plugins/mer
 This repository has no release train: each change that alters what the plugin does sets the next version there, in
 the same pull request, and adds its entry here.
 
+## 0.3.15: one holder per release train
+- The merryn skill gains *Release trains*: each project has at most one active train with exactly one holder, and
+  only the holder dispatches it (through `dispatch_train`, never the Actions page), cuts or writes its split, merges a
+  train fix into `release` (declared first with `train_write`) or records its outcome. A session that wants the next
+  release waits with `open_train {queue:true}` and talks to the holder with `train_message`. A failed run's blockers
+  are items: claim one before fixing it. The Invariants repeat it, and `status` shows the active train.
+- `/merryn:lane` never holds a train, and works a `train-blocker` item only under its own lease; `/merryn:landing`
+  hands a change into a train's split to its holder rather than to the coordinator's merge.
+- The instance contract lists the twelve train tools and states the invariant.
+
 ## 0.3.14: assist answers go to Applied
 - `/merryn answer --assist` records every row the owner approved with `reviewed:true`, so the answer is reviewed in
   the same write and lands in the desk's Applied tab. Before this, answers recorded by principle or as filed waited in

@@ -27,7 +27,7 @@ decisions and its knowledge index. Nothing tenant-specific is written in this fi
 |---|---|
 | *(none)*, `loop` | this file: the backlog loop |
 | `answer` | `/merryn:answer` (the desk); `--assist` distils it into principles, `--auto` runs it unattended |
-| `status` | read only: `list_active`, `list_open_questions`, `list_items` todo and blocked, `get_domain` each; report what is in progress, what waits on a person and what is pullable next, ending `READY`, `WAITING` or `DRY` |
+| `status` | read only: `list_active` (with its `trains`: the active release train and its holder), `list_open_questions`, `list_items` todo and blocked, `get_domain` each; report what is in progress, what waits on a person and what is pullable next, ending `READY`, `WAITING` or `DRY` |
 | `pause` | finish what is in flight, pull nothing new, release every lease this session holds as `handoff` with `resumeFrom`, report `PAUSED` |
 | `stop` | release every lease this session holds now (`handoff` for pushed commits, else `abandon`), report `STOPPED` |
 | `run <domain>` | `/merryn:run <domain>` |
@@ -296,7 +296,8 @@ report cap and the landing label to heartbeat; the merge in step 4 stays yours):
    close-out batch instead of retrying (and release `blocked` as above).
 5. Publish flows from the default branch. Where a release train publishes, a merge into `release` publishes
    nothing: the train builds, publishes and promotes `release` to the default branch, and it runs live only
-   when the owner approves a proposed release. When a package publishes, the consumers that **pin** it need a
+   when the owner approves a proposed release. Driving the train follows *Release trains* below: only its
+   holder cuts its split, dispatches it or merges into the split. When a package publishes, the consumers that **pin** it need a
    pin bump: a lane authors it, a reviewer verifies the new versions resolve and tests pass, you merge.
    Hosts deploy from their pin bump; if a host's template changed (new containers, new exclusions), the
    infrastructure script runs **before** the code publish: run it yourself only when a permission rule or the
@@ -313,6 +314,37 @@ report cap and the landing label to heartbeat; the merge in step 4 stays yours):
    back. Your token may hold that landing lease alongside other lanes' leases because each has its own
    session label. When the fix lane is done, run the reviewer again and continue from step 4.
 8. Carry the reviewers' non-blocking findings to the item as a note; they are the next round's input.
+
+## Release trains (one holder per train)
+Each project has at most one active release train, and every train has exactly one holder: the session that
+opened it (or took it by transfer). Only the holder dispatches the train, cuts or writes its split, merges a
+train fix into `release`, or records its outcome. Merryn enforces it: everyone else is refused, the refusal names
+the holder, and the attempt is recorded on the train as a violation the owner reads.
+- **Check first.** At loop start and before anything that touches `release` or a split, read `list_active`
+  (`trains`) or `list_trains {active:true}`. An active train you do not hold: leave `release`'s split and the
+  train workflow alone. To drive the next release, `open_train {label, session, queue:true}`: you wait in its
+  queue (renew your place with `heartbeat_train`), and when the current train closes the first live entry becomes
+  the holder of the next one. Talk to the holder with `train_message {key, to:"holder", body}`; read replies in
+  `get_train`'s `messages`.
+- **Hold it.** `open_train {label, session, repos, ref}` takes the project's slot (`train-active` names the
+  holder when it is taken). `heartbeat_train {key, session}` every 15 minutes, like an item lease; a lapsed
+  lease sends the train to the owner's desk (`abandoned`), never silently to another session, and only a person
+  transfers it back.
+- **Dispatch through Merryn only.** `dispatch_train {key, session, dryRun, heads, split}`; never run the train
+  workflow from the Actions page or `gh` on your own. The workflow's first job asks Merryn whether the run's
+  one-time token belongs to the train's holder and fails otherwise. If Merryn answers caller mode (the
+  workflow inputs and a `gh workflow run` command), that one command is the only dispatch you may run, and only
+  where the charter lets you dispatch; else it goes to the close-out batch. A live run needs every owner
+  prerequisite checked off and the owner's `approve_train` on exactly the heads it ships: any head moving voids
+  the approval.
+- **Blockers are items.** A failed run files one blocker item per signature (repo, project and error code, or the
+  failing test class) under the train; the same failure again reuses the item. The next dispatch is refused
+  while a blocker is open, unless you pass an `override` reason (the owner reads it). A blocker is fixed like any
+  item: **claim it first** (`pull_work` or `claim`); the claim is atomic, so two sessions never fix the same one.
+- **Writes to the split.** Before merging a fix into the split (or a train fix into `release`), the holder
+  declares it with `train_write {repo, base, change, session}`; the merge check fails an undeclared one.
+- **Close it.** `close_train {key, session, outcome:"deployed"|"failed"|"abandoned", note}` frees the slot and
+  promotes the queue. Record each run's outcome with `record_train_run` when the workflow could not.
 
 ## Step 5 — the cycle
 After every round: `update_domain` the position banner (in progress / landing / blocked-on-owner / next;
@@ -339,6 +371,9 @@ Step 1 and keep pulling: an answer recorded at the desk unblocks its items on th
 - Never work an item you have not pulled; one live lease per session label; release always.
 - Never push the default branch; never set `Version*`/`PackageVersion`; never dispatch workflows; never
   handle a credential; explicit minimum package versions, never `*`.
+- A release train has one holder. Check `list_active`'s `trains` before touching `release` or a split; never
+  dispatch a train, cut or write its split without holding it (`open_train`, `queue:true` to wait); a train
+  blocker is claimed before anyone fixes it.
 - Nothing tenant-specific in a platform core package; tenant values live in the tenant's host and config.
 - A skipped test is not verified. A claim without a falsifying test is an opinion.
 - Git is the durable copy: docs go through `submit_doc`; state changes go through the instance, never a file.
