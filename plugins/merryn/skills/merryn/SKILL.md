@@ -226,7 +226,7 @@ In `--dry-run`, only list these with the action each would get.
 A lane runs this plugin's worker loop on the one item you pulled for it, with the same `--server` and the
 lane's session label: `/merryn:run <domain> --item <key> --session <label>` for a task,
 `/merryn:feature <key> --session <label>` for a feature, `/merryn:groom <domain> --item <key> --session <label>`
-for a design-tier item, `/merryn:digest --item <key> --session <label>` for an item labelled `digest`. Always the qualified `/merryn:<skill>` name: a bare one may reach a built-in or another
+for a design-tier item, `/merryn:digest --item <key> --session <label>` for an item labelled `merryn-digest`. Always the qualified `/merryn:<skill>` name: a bare one may reach a built-in or another
 installed plugin's skill, and with it a different instance. Its `claim` under that label renews the
 lease you pulled. Every claim that loses a concurrent race answers `lease-held`, which always means another
 session has the ticket; an unlabelled re-claim answers `held-by-you` (heartbeat it only if this session claimed it).

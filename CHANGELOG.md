@@ -8,7 +8,7 @@ the same pull request, and adds its entry here.
 - New `/merryn:digest` skill: rewrites a project's three digest pages (Executive summary, Project overview, Rulebook)
   at `outputs/<project>/digest/` from `get_digest_inputs` alone, with a word budget per page, the bundle's as-of line
   on line 2 and every cited decision key in backticks. Pages publish without review.
-- The merryn skill dispatches an item labelled `digest` to it. The instance contract lists `get_digest_inputs`
+- The merryn skill dispatches an item labelled `merryn-digest` (filed by the refresh after the curation pass) to it. The instance contract lists `get_digest_inputs`
   (REST `GET /digest/inputs`), and the docs contract names the digest paths.
 
 ## 0.3.16: one holder per release train

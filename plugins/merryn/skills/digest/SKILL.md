@@ -1,6 +1,6 @@
 ---
 name: digest
-description: "Write a Merryn project's three digest pages (Executive summary, Project overview, Rulebook) from its current state. Usage /merryn digest [project] [--item <key>] [--session <label>] (qualified /merryn:digest). Reads get_digest_inputs, rewrites the pages at outputs/<project>/digest/ within their word budgets, cites a key for every claim, and submits them. Run by the loop for an item labelled digest, or by hand."
+description: "Write a Merryn project's three digest pages (Executive summary, Project overview, Rulebook) from its current state. Usage /merryn digest [project] [--item <key>] [--session <label>] (qualified /merryn:digest). Reads get_digest_inputs, rewrites the pages at outputs/<project>/digest/ within their word budgets, cites a key for every claim, and submits them. Run by the loop for an item labelled merryn-digest, or by hand."
 ---
 
 `/merryn digest [project] [--item <key>] [--session <label>]` writes the three pages a person reads first in a
@@ -42,7 +42,8 @@ names (`digest-wrong-project`). A draft is not checked until it leaves draft.
      by theme (money, people and access, moderation, product, engineering), principles first in each group.
      Flag two decisions that say the same thing, or contradict, under *Flags for you*; never merge or drop one.
 4. **Submit** each page with `submit_doc {path: paths.<page>, project: <the bundle's project>, markdown, items:[<item>]}`.
-   A digest page publishes as written; do not pass a status. A refusal names the page and the problem: fix that
+   Do not pass a status: a digest page publishes as written, over any writer's version, unless a person sent the
+   last version back (it then waits in review, and the refresh waits with it). A refusal names the page and the problem: fix that
    page and submit it again.
 5. **Release** the item `done` with the three paths in the note, and end `DIGEST — <project>: summary <n> words,
    overview <n>, rulebook <n> rules`. Nothing changed (`changed` all empty and `done` empty): submit nothing,
