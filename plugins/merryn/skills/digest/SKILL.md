@@ -36,7 +36,7 @@ names (`digest-wrong-project`). A draft is not checked until it leaves draft.
      `blocked`), ordered by how much each one unblocks; *Risks*: at most 3.
    - **overview**: what the product is, in two or three sentences (from the charters); how the code is laid out
      (domains, their repositories, what depends on what); one table row per domain: what it owns, where it stands,
-     what it waits on (from `domains[].charter`, `position` and `counts`); how work reaches production; the standing
+     what it waits on (from `domains[].owns`, else `charter`; `current`, else `position`; and `counts`); how work reaches production; the standing
      engineering rules (the `rule`-category decisions that govern how work is done).
    - **rulebook**: every decision in `decisions`, one line each (the rule in plain words, then its key), grouped
      by theme (money, people and access, moderation, product, engineering), principles first in each group.

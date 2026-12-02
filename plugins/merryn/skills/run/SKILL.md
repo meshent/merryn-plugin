@@ -162,8 +162,10 @@ Remove the worktree once its branch is pushed.
 - A round that decided anything leaves a doc per `_docs/README.md`:
   `submit_doc {path:"outputs/<domain>/decisions/YYYY-MM-DD-<slug>.md", markdown, items:[keys]}`. A round that
   decided nothing says so and skips it.
-- `update_domain {id, etag, fields:{position}}` with two to four lines: what landed, what is next, what a
-  person must do (re-read the domain for a fresh `etag` on a 412).
+- `update_domain {id, etag, fields:{current}}` with two to four lines: what landed, what is next, what a
+  person must do. Replace `current`, never append to it; it is what a reader sees first. Add to `position` (the
+  log below it, newest entry first, entries split by `---`) only what the next round must remember. Re-read the
+  domain for a fresh `etag` on a 412.
 - `append_event {key:"<domain>:journal", kind:"journal", summary:"<date> /merryn:run <keys> (<model>): …", data:{run:"run", model}}`.
 - When a coordinator dispatched you, keep the reply to at most 15 lines: SHA, test counts, findings one
   line each, decisions, residuals. The detail is in the release note and the doc.

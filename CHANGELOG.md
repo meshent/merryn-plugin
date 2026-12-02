@@ -11,6 +11,9 @@ the same pull request, and adds its entry here.
   sent the last version back.
 - The merryn skill dispatches an item labelled `merryn-digest` (filed by the refresh after the curation pass) to
   it. The instance contract lists `get_digest_inputs` (REST `GET /digest/inputs`), and the docs contract names the digest paths.
+- A domain has a `current` header (a few lines, replaced each run) above its append-only `position` log, and an
+  admin-written `owns` line. The loop, `/merryn:run` and `/merryn:groom` write `current` instead of rewriting the
+  position; the digest's overview reads `owns` and `current` first.
 
 ## 0.3.17: the desk reports why a page waits
 - `/merryn:answer` says that briefs and reports under `outputs/` publish as submitted, and that a `submit_doc` answer

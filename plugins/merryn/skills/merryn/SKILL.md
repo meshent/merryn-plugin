@@ -351,8 +351,8 @@ the holder, and the attempt is recorded on the train as a violation the owner re
   promotes the queue. Record each run's outcome with `record_train_run` when the workflow could not.
 
 ## Step 5 — the cycle
-After every round: `update_domain` the position banner (in progress / landing / blocked-on-owner / next;
-current state only, history to the journal) and
+After every round: `update_domain` the domain's `current` header (in progress / landing / blocked-on-owner / next;
+a few lines, replaced each round, never appended to; history to the journal) and
 `append_event <domain>:journal`. Then go back to Step 1: answering a question or finishing an item makes
 other items pullable. Stop dispatching only when `pull_work` returns nothing for every kind and every
 domain in scope, or when the close-out reserve below says so.
