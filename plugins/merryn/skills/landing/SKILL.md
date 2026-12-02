@@ -29,20 +29,24 @@ harness's session id, when known) passed as `externalSession` on `check_in` and 
    is never pulled, and the coordinator sends it to a lane or the owner, not to another landing). Full build (warnings
    as the charter says) and the full test suites, `0 skipped`. Grep the diff for what the charter forbids: floating
    versions, `Version*`/`PackageVersion` edits, credentials, tenant or person names in a platform core package.
-4. **PR.** `open_change {repo:REPO, head:BRANCH, base:BASE, title, body, items:[KEY]}` (falls back to the git host's
+4. **Train check.** When BASE is a release train's split, or the item is a train fix into `release`
+   (`list_active`'s `trains` names the active train, its `split` and its holder), only the holder merges it, after
+   declaring it with `train_write`. Say so in the PR body and in the release note (`train:<key>, holder <who>`),
+   so the coordinator passes it to the holder rather than merging it.
+5. **PR.** `open_change {repo:REPO, head:BRANCH, base:BASE, title, body, items:[KEY]}` (falls back to the git host's
    own tool, then `record_change`). The body: what landed, test counts, review findings, decisions for veto.
-5. **Independent review.** One reviewer subagent with a verification brief (build, tests, security surface, charter,
+6. **Independent review.** One reviewer subagent with a verification brief (build, tests, security surface, charter,
    merge-tree against BASE, and re-running the lane's fail-first table, not just reading it). It posts a **comment**
    review on the PR ending `MERGE` or `DO NOT MERGE` (never a formal approval).
-6. **Fix rounds** on `DO NOT MERGE` with fixable findings: fix on BRANCH under your lease (no new claim), re-run the
+7. **Fix rounds** on `DO NOT MERGE` with fixable findings: fix on BRANCH under your lease (no new claim), re-run the
    tests, review again. **Two-round cap**; findings that survive go in the PR body and the item note.
-7. **Hand to the coordinator.** Read the PR's head SHA and BASE's SHA as reviewed, then
+8. **Hand to the coordinator.** Read the PR's head SHA and BASE's SHA as reviewed, then
    `release {key:KEY, session:LABEL, outcome:"blocked", blockedReason:"awaiting merge of <PR URL>",
    landing:{prUrl, headSha, baseSha, verdict:"MERGE"|"DO_NOT_MERGE", reviewUrl, tests:{passed, failed, skipped}},
    note:"<non-blocking findings, residuals>"}`. An instance that refuses `landing` (an older one): put
    `VERDICT=<MERGE|DO NOT MERGE> review=<url> head=<sha> base=<sha> tests=<p/f/s>` at the start of the note instead.
    **Never** merge, push BASE or the default branch, or dispatch a workflow.
-8. **Final message**, at most 15 lines: PR URL, head SHA, verdict, test counts, findings.
+9. **Final message**, at most 15 lines: PR URL, head SHA, verdict, test counts, findings.
 
 ## Invariants
 As the merryn skill's *Invariants*: fan-out changes only where the work runs, never the lease, the desk's escalation

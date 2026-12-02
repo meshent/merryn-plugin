@@ -119,6 +119,35 @@ saved templates uses generic defaults. The templates themselves are REST only: `
 | `release` | end the lease: `done` (+commits), `blocked` (+question), `handoff` (+resumeFrom), `abandon`; a landing passes `landing` {prUrl, headSha, baseSha, verdict `MERGE` or `DO_NOT_MERGE`, reviewUrl, tests {passed, failed, skipped}}, stored on the item beside the free-text note (400 `invalid-landing` names what is wrong) | work | `POST /items/{key}/release` |
 | `list_active` | every live lease: holder, session, `externalSession`, branch, since when (filter by repo, domain) | read | `GET /work/active` |
 
+### Release trains (one holder per train)
+**The invariant.** Each project has at most one active release train, and every train has exactly one holder (a
+principal and a session label). Only the holder dispatches the train, cuts or writes its split, merges a train fix into
+`release`, or records its outcome; a fix to a train blocker is an ordinary item under the train, so at most one session
+claims it. Everyone else is refused with the holder named, and the attempt is recorded on the train (`violations`). A
+lapsed train lease sends the train to the desk (`abandoned`, a question for the owner), never to another session.
+Only the holder or a person (a board session, or a connector a person approved, with the answer scope) transfers or
+closes a train; only a person approves a run or checks off a prerequisite.
+
+| Tool | What it does | Scope | REST twin |
+|---|---|---|---|
+| `open_train` | take the project's train slot: `label`, `session` (required), `repos` [{repo, ref?, headSha?}], `ref` (default `release`), `split`; 409 `train-active` names the holder; `queue:true` waits in line instead (202 `queued`, your position): when the train closes, the first live entry holds the next one | work | `POST /trains` |
+| `get_train` | one train by `key` (or the project's active one): holder, state (planning, dry-running, blocked, awaiting-owner, live, deployed, failed, abandoned), split and refs, runs, blockers, prerequisites, approvals, declared writes, violations, queue, messages | read | `GET /trains/{key}` |
+| `list_trains` | the project's trains, newest first, compact (`active:true`: only the active one) | read | `GET /trains?active=true` |
+| `heartbeat_train` | the holder renews the train lease (4 h), or a queued session its place; every 15 minutes | work | `POST /trains/{key}/heartbeat?session=<label>` |
+| `transfer_train` | hand the train to `toSession` (holder or person); restores an abandoned train's state | work | `POST /trains/{key}/transfer` |
+| `dispatch_train` | the holder dispatches the train workflow (`dryRun` default true, `heads` {repo: sha} required live, `split`, `override` reason over open blockers); refused with `blockers-open`, `prerequisites-pending`, `approval-required` or `approval-void` (a head moved); answers the run's inputs (including `merryn-api`, this instance's address) and a one-time token; the workflow's first job presents it to `POST /train-runs/{key}/verify` and its last reports to `POST /train-runs/{key}/report`, both without a bearer token, so the repository keeps no Merryn secret or setting | work | `POST /trains/{key}/dispatch` |
+| `record_train_run` | the run's `conclusion` and `failures` [{repo, project, code} or {repo, test}]; each failure is a blocker item deduplicated by signature (`repo|project|code`, `repo|test:<class>`) | work (or the run's token) | `POST /trains/{key}/runs` |
+| `approve_train` | the owner's approval of a `dry` or `live` run on exactly `split` and `heads` | answer, a person | `POST /trains/{key}/approve` |
+| `train_prerequisite` | the owner's checklist: `add` (holder or person), `check` / `uncheck` (a person only) | work | `POST /trains/{key}/prerequisites` |
+| `train_message` | a message on the train to `holder`, `queue`, `all` or a session label | work | `POST /trains/{key}/messages` |
+| `train_write` | the holder declares a change into the split (or a `trainFix` into `release`) before merging it; the GitHub check (`POST /trains/check-write`) passes only declared changes | work | `POST /trains/write` |
+| `close_train` | `deployed`, `failed` or `abandoned` (holder or person); frees the slot and promotes the queue | work | `POST /trains/{key}/close` |
+
+`list_active` and the loop's start show the active train and its holder (`trains`). The `release` prompt (`/merryn
+release` with the plugin) is the one command to start a release: it opens the train when none is active, and otherwise
+answers who holds it (`queue=true` waits; `check=true` only reports). A train is never pulled, claimed,
+patched or released like an item; its blockers are.
+
 ### The desk (questions and decisions)
 | tool | purpose | scope | REST |
 |---|---|---|---|

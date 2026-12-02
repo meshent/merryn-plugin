@@ -4,6 +4,19 @@ The `merryn` plugin's notable changes, newest first. The version is `plugins/mer
 This repository has no release train: each change that alters what the plugin does sets the next version there, in
 the same pull request, and adds its entry here.
 
+## 0.3.16: one holder per release train
+- The merryn skill gains *Release trains*: each project has at most one active train with exactly one holder, and
+  only the holder dispatches it (through `dispatch_train`, never the Actions page), cuts or writes its split, merges a
+  train fix into `release` (declared first with `train_write`) or records its outcome. A session that wants the next
+  release waits with `open_train {queue:true}` and talks to the holder with `train_message`. A failed run's blockers
+  are items: claim one before fixing it. The Invariants repeat it, and `status` shows the active train.
+- `/merryn:lane` never holds a train, and works a `train-blocker` item only under its own lease; `/merryn:landing`
+  hands a change into a train's split to its holder rather than to the coordinator's merge.
+- The instance contract lists the twelve train tools and states the invariant.
+- New verb `/merryn release [label] [--queue|--check]` (qualified `/merryn:release`): the one command to start a
+  release. It asks Merryn, then opens the train or answers who holds the one in progress. The workflow needs no
+  repository secret: its run proves itself with the one-time dispatch token, and Merryn passes its own address.
+
 ## 0.3.15: atomic checkout
 - The skills describe the instance's atomic checkout: of any number of sessions pulling or claiming one ticket at
   once exactly one gets it, and the rest get `lease-held`. A re-claim renews a lease only on proof (the same session
