@@ -131,7 +131,8 @@ alternatives), leave a doc per `${CLAUDE_PLUGIN_ROOT}/skills/_docs/README.md`:
 grooming that decided nothing skips it and says so.
 
 ## Step 5 — leave the lane readable and hand off
-- `update_domain {id, etag, fields:{position}}`: the top of the queue, blockers, the next command.
+- `update_domain {id, etag, fields:{current}}`: the top of the queue, blockers, the next command, in a few lines that
+  replace the old header (the `position` log below it keeps the history).
 - `append_event {key:"<domain>:journal", kind:"journal", summary:"<date> /merryn:groom (<model>): …", data:{run:"plan", model}}`
   (`plan` is the instance's journal name for a grooming round).
 - Last line of the reply, exactly one of:

@@ -85,7 +85,7 @@ answered because it seemed obvious.
   `mode:"human"`, with an `answer` that points at the deciding question ("Moot: decided by <key>'s answer")
   and `recordedBy:"<the owner> via /merryn:answer (moot after <key>)"`, so the tickets it held are released. Never
   supersede a question by a status patch: that leaves its tickets blocked.
-- Never edit tickets or position banners: lanes own those; the answered question is the handoff.
+- Never edit tickets or a domain's `current` header or position: lanes own those; the answered question is the handoff.
 - **Candidates**: show the owner each waiting candidate (its statement in full, where it came from) and ask
   accept, reject or leave. On the owner's word in this chat, accept with `update_item {key, etag,
   fields:{status:"done"}}` (in force under the same key: the instance records the owner as `approvedBy`, this
