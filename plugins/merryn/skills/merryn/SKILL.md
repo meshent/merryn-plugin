@@ -57,15 +57,16 @@ each stretch between compactions long:
 - **Never print a large payload.** Save `get_domain`, `get_item` and long listings to a file and extract the
   field you need (an `etag`, a lease). Tests print only their summary lines (`# tests|pass|fail|cancelled|skipped`).
   Read a lane's partial output only when it looks dead.
-- **The banner is current state only.** Keep the position under about 400 words: in progress, landing,
-  waiting on the owner, next. History moves to `<domain>:journal` and the items. Every `claim` and
-  `get_domain` echoes it back, to every session.
+- **The header is current state only.** A domain's `current` is a few lines (at most 12): in progress, landing,
+  waiting on the owner, next. Replace it each round; never append. `position` is the log below it (newest entry
+  first, split by `---`); history moves to `<domain>:journal` and the items. Every `claim` and `get_domain` echoes
+  both back, to every session.
 - **Wake on events, check in rarely.** Lane hand-backs and background runs already wake you. A timed
   check-in is a safety net for a lease that must be heartbeated: about every 60–90 minutes, never a
   short poll.
 - **Read compactly.** `coordinator_status` is the per-wake read (leases, handoffs, PRs awaiting merge with their
   verdicts, the desk's count, pullable per domain). When a step needs one field, ask for it:
-  `get_domain {id, fields:["charter","position"], journal:0}`, `get_item {key, fields:["status","landing"], events:0}`,
+  `get_domain {id, fields:["charter","current","position"], journal:0}`, `get_item {key, fields:["status","landing"], events:0}`,
   `list_items {status:"blocked", blockedReasonPrefix:"awaiting merge of", fields:["blockedReason","landing"]}`.
   An instance that ignores `fields` answers in full: save that to a file and extract, as above.
 

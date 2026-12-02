@@ -36,7 +36,7 @@ From the spawn prompt (ask nobody for a missing one: stop with a one-line final 
    OFFLIMITS.
 4. **Work** it as the run skill's worker loop says for a held ticket (`${CLAUDE_PLUGIN_ROOT}/skills/run/SKILL.md`;
    without the plugin, `get_skill {id:"run"}`), skipping its pull, claim and release: you already hold the lease,
-   and this file's step 6 is the only release. The charter (`get_domain {id:DOMAIN, fields:["charter","position"]}`)
+   and this file's step 6 is the only release. The charter (`get_domain {id:DOMAIN, fields:["charter","current","position"]}`)
    and the repository's instructions are binding. Gather the record first: `search_knowledge` over the item's terms
    and `why {key}`.
 5. **Git.** Base: what the charter's branch model names (`origin/release` where a release train publishes, else the
