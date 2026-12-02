@@ -82,8 +82,8 @@ One line each: what it does · scope · REST twin (relative to `/api/v1`).
 | tool | purpose | scope | REST |
 |---|---|---|---|
 | `list_projects` | the projects on this instance, home first, with each one's domain ids | read | `GET /projects` |
-| `list_domains` | every domain with its project, position banner and repo policy (`project` narrows it) | read | `GET /domains` |
-| `get_domain` | one domain: the binding charter, position banner, repo policy, counts, recent journal, ETag. Compact: `fields` (domain fields such as `charter`, `position`, `repoPolicy`, `files`, `loop`, `review`, or `counts`, `notes`, `journal`; `id` and `etag` always, unknown names come back in `unknownFields`) and `journal` (lines, 0-50, default 8); with neither, the full answer as before | read | `GET /domains/{id}?fields=…&journal=N` |
+| `list_domains` | every domain with its project, `owns` line, `current` header, position log and repo policy (`project` narrows it) | read | `GET /domains` |
+| `get_domain` | one domain: the binding charter, `owns` line, `current` header, position log, repo policy, counts, recent journal, ETag. Compact: `fields` (domain fields such as `charter`, `position`, `repoPolicy`, `files`, `loop`, `review`, or `counts`, `notes`, `journal`; `id` and `etag` always, unknown names come back in `unknownFields`) and `journal` (lines, 0-50, default 8); with neither, the full answer as before | read | `GET /domains/{id}?fields=…&journal=N` |
 | `update_domain` | patch a domain with its ETag; lanes may change current (a few lines on where the domain stands, replaced each run), position (the log below it), flags, lastActivity; every other field (title, repo, repos, charter, charterSummary, owns (one line: what the domain owns), repoPolicy, queues) needs admin | work (admin for other fields) | `PATCH /domains/{id}` with `If-Match` |
 
 ### Items (tickets, features, questions, requests, notes, decisions)

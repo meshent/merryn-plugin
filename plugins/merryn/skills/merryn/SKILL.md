@@ -59,8 +59,9 @@ each stretch between compactions long:
   Read a lane's partial output only when it looks dead.
 - **The header is current state only.** A domain's `current` is a few lines (at most 12): in progress, landing,
   waiting on the owner, next. Replace it each round; never append. `position` is the log below it (newest entry
-  first, split by `---`); history moves to `<domain>:journal` and the items. Every `claim` and `get_domain` echoes
-  both back, to every session.
+  first, each entry ended by a `---` line set off by blank lines), kept under about 400 words: drop the oldest
+  entries, since history lives in `<domain>:journal` and the items. Every `claim` and `get_domain` echoes both back,
+  to every session.
 - **Wake on events, check in rarely.** Lane hand-backs and background runs already wake you. A timed
   check-in is a safety net for a lease that must be heartbeated: about every 60–90 minutes, never a
   short poll.
@@ -368,7 +369,7 @@ Reserve enough context to finish this step. One message to the owner, at most on
   them; never ask them in the message or through an interactive question tool.
 - Decisions lanes made without a question, for veto.
 - What is live, with URLs, and what the next cycle starts on.
-If the owner is away, do the whole cycle anyway and leave the batch in the position banner; do not wait.
+If the owner is away, do the whole cycle anyway and leave the batch in the `current` header; do not wait.
 The close-out reports; it never pauses the loop for an answer. Unless Step 5 says stop, go straight back to
 Step 1 and keep pulling: an answer recorded at the desk unblocks its items on the next pass.
 
