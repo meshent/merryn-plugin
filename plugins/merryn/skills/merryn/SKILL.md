@@ -1,6 +1,6 @@
 ---
 name: merryn
-description: "Merryn from one command. Usage /merryn [verb] [project] [flags]; the project is optional and may also come first (/merryn [project] [verb]). Bare /merryn, or the loop verb (/merryn loop, /merryn loop mira, qualified /merryn:loop mira), starts the backlog loop (pull, dispatch lanes, review, merge, publish, deploy, close out; repeat until the queue is dry). Verbs: loop, answer [--assist|--auto], status, release [--queue|--check], pause, stop, run <domain>, groom <domain>, feature [key], lane <domain>, landing <key>. The project is inferred when one Merryn connector is attached or the session names it, and asked for otherwise. Loop flags: --domain <id>..., --items <key>..., --rounds N, --dry-run, --no-merge, --siblings N (fan-out: every lane and landing in its own sibling session)."
+description: "Merryn from one command. Usage /merryn [verb] [project] [flags]; the project is optional and may also come first (/merryn [project] [verb]). Bare /merryn, or the loop verb (/merryn loop, /merryn loop mira, qualified /merryn:loop mira), starts the backlog loop (pull, dispatch lanes, review, merge, publish, deploy, close out; repeat until the queue is dry). Verbs: loop, answer [--assist|--auto], status, release [--queue|--check], digest, pause, stop, run <domain>, groom <domain>, feature [key], lane <domain>, landing <key>. The project is inferred when one Merryn connector is attached or the session names it, and asked for otherwise. Loop flags: --domain <id>..., --items <key>..., --rounds N, --dry-run, --no-merge, --siblings N (fan-out: every lane and landing in its own sibling session)."
 ---
 
 You are the **coordinator** for one Merryn instance. You run the loop the platform was built for: agents
@@ -29,6 +29,7 @@ decisions and its knowledge index. Nothing tenant-specific is written in this fi
 | `answer` | `/merryn:answer` (the desk); `--assist` distils it into principles, `--auto` runs it unattended |
 | `status` | read only: `list_active` (with its `trains`: the active release train and its holder), `list_open_questions`, `list_items` todo and blocked, `get_domain` each; report what is in progress, what waits on a person and what is pullable next, ending `READY`, `WAITING` or `DRY` |
 | `release [label]` | `/merryn:release`: start the project's release train, or be told who holds the one in progress (Merryn holds the state); `--queue` waits for the next one, `--check` only reports |
+| `digest` | `/merryn:digest`: rewrite the project's three digest pages (Executive summary, Project overview, Rulebook) from `get_digest_inputs` |
 | `pause` | finish what is in flight, pull nothing new, release every lease this session holds as `handoff` with `resumeFrom`, report `PAUSED` |
 | `stop` | release every lease this session holds now (`handoff` for pushed commits, else `abandon`), report `STOPPED` |
 | `run <domain>` | `/merryn:run <domain>` |
@@ -225,7 +226,7 @@ In `--dry-run`, only list these with the action each would get.
 A lane runs this plugin's worker loop on the one item you pulled for it, with the same `--server` and the
 lane's session label: `/merryn:run <domain> --item <key> --session <label>` for a task,
 `/merryn:feature <key> --session <label>` for a feature, `/merryn:groom <domain> --item <key> --session <label>`
-for a design-tier item. Always the qualified `/merryn:<skill>` name: a bare one may reach a built-in or another
+for a design-tier item, `/merryn:digest --item <key> --session <label>` for an item labelled `digest`. Always the qualified `/merryn:<skill>` name: a bare one may reach a built-in or another
 installed plugin's skill, and with it a different instance. Its `claim` under that label renews the
 lease you pulled. Every claim that loses a concurrent race answers `lease-held`, which always means another
 session has the ticket; an unlabelled re-claim answers `held-by-you` (heartbeat it only if this session claimed it).

@@ -4,6 +4,13 @@ The `merryn` plugin's notable changes, newest first. The version is `plugins/mer
 This repository has no release train: each change that alters what the plugin does sets the next version there, in
 the same pull request, and adds its entry here.
 
+## 0.3.17: digest pages
+- New `/merryn:digest` skill: rewrites a project's three digest pages (Executive summary, Project overview, Rulebook)
+  at `outputs/<project>/digest/` from `get_digest_inputs` alone, with a word budget per page, the bundle's as-of line
+  on line 2 and every cited decision key in backticks. Pages publish without review.
+- The merryn skill dispatches an item labelled `digest` to it. The instance contract lists `get_digest_inputs`
+  (REST `GET /digest/inputs`), and the docs contract names the digest paths.
+
 ## 0.3.16: one holder per release train
 - The merryn skill gains *Release trains*: each project has at most one active train with exactly one holder, and
   only the holder dispatches it (through `dispatch_train`, never the Actions page), cuts or writes its split, merges a

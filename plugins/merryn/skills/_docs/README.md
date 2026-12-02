@@ -7,6 +7,8 @@ hand.
 ## Where
 - `outputs/<domain>/decisions/YYYY-MM-DD-<slug>.md` for a round's decision doc (the usual case).
 - `features/decisions/FEAT-<nnnn>.md` for a feature's standing design record.
+- `outputs/<project>/digest/{summary,overview,rulebook}.md` for the project's three digest pages, written only by
+  the `digest` skill from `get_digest_inputs` (word budgets, the as-of line and known keys are checked).
 Paths the mirror renders from the store (the runbook directory, `features/queues/`, files at the top of the
 features directory, imported sources) are refused with `renderer-owned` unless the token is admin; pick a
 path under `outputs/`.
