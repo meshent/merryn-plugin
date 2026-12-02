@@ -6,8 +6,8 @@ the same pull request, and adds its entry here.
 
 ## 0.3.17: the desk reports why a page waits
 - `/merryn:answer` says that briefs and reports under `outputs/` publish as submitted, and that a `submit_doc` answer
-  of `review` carries a note naming why it waits; the desk repeats that reason, does not retry (no tool publishes a
-  page), and never tells the owner that routine desk output always needs their Publish.
+  of `review` carries a note naming why it waits; the desk repeats that reason, does not retry (no tool moves a page in
+  review to published), and never tells the owner that routine desk output always needs their Publish.
 
 ## 0.3.16: one holder per release train
 - The merryn skill gains *Release trains*: each project has at most one active train with exactly one holder, and
