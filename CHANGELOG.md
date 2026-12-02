@@ -4,6 +4,11 @@ The `merryn` plugin's notable changes, newest first. The version is `plugins/mer
 This repository has no release train: each change that alters what the plugin does sets the next version there, in
 the same pull request, and adds its entry here.
 
+## 0.3.17: the desk reports why a page waits
+- `/merryn:answer` says that briefs and reports under `outputs/` publish as submitted, and that a `submit_doc` answer
+  of `review` carries a note naming why it waits; the desk repeats that reason, does not retry (no tool publishes a
+  page), and never tells the owner that routine desk output always needs their Publish.
+
 ## 0.3.16: one holder per release train
 - The merryn skill gains *Release trains*: each project has at most one active train with exactly one holder, and
   only the holder dispatches it (through `dispatch_train`, never the Actions page), cuts or writes its split, merges a
