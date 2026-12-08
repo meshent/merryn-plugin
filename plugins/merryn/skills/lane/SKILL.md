@@ -30,7 +30,7 @@ From the spawn prompt (ask nobody for a missing one: stop with a one-line final 
    `HELD`, stop). Nothing eligible: final message `DRY` with the skipped reasons, and stop. Then `route_item {key}`:
    routed to another model, `release {key, session:LABEL, outcome:"abandon", note:"routed to <model>: <reason>"}`,
    final message `ROUTED`, stop. An item an escalation category covers (money, legal, security, anything
-   irreversible) is the owner's: `release {key, session:LABEL, outcome:"blocked", blockedReason, question:{title, question, body, options}}` so the desk
+   irreversible) is the owner's: `release {key, session:LABEL, outcome:"blocked", blockedReason, question:{title, ownerTitle, question, body, options}}` so the desk
    holds it (a blocked item is never pulled again), final message `ESCALATED`, stop; never pull a second item.
    Before editing, `list_active {repo:REPO}`: stay off every file another live lease's item names, and off
    OFFLIMITS.

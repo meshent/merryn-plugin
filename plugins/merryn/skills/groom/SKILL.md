@@ -89,7 +89,7 @@ working them badly.
 Read enough of the domain's code (the repositories its charter names) to know what is really done:
 - Close tickets that are already done: `update_item {key, etag, fields:{status:"done"}}` plus an
   `append_event {key, kind:"note"}` naming the evidence (commit, file, test).
-- File real gaps: `create_item {domain, kind:"task", tier, priority, title, body, acceptanceCriteria}`.
+- File real gaps: `create_item {domain, kind:"task", tier, priority, title, ownerTitle, body, acceptanceCriteria}`.
 - Sharpen vague tickets: acceptance criteria someone can falsify with a test.
 - Reprioritise (`priority`, lower first); supersede noise (`status:"superseded"` with a note pointing at what
   replaced it). Every `update_item` needs the `etag` from `get_item`; a 412 means someone changed it: read again.
@@ -106,7 +106,7 @@ Read enough of the domain's code (the repositories its charter names) to know wh
   Either exists: add what you learned to it (`append_event {key, kind:"note"}`) and file nothing new. Otherwise
   file the gap, `create_item {domain, kind:"note", labels:["knowledge-gap"], title:"Knowledge gap: <topic>",
   body:"<the tickets it holds, by key; the question, the searches you ran and what they returned>"}`, and file
-  the question for the owner: `create_item {domain, kind:"question", title, question, body,
+  the question for the owner: `create_item {domain, kind:"question", title, ownerTitle, question, body,
   options:[{n,label,recommended,text}], blocks:[<keys it holds>]}` with your recommendation, in that one call
   (`question` is bound on create although the MCP schema omits it; see `${CLAUDE_PLUGIN_ROOT}/skills/_instance/README.md`); if a decision
   nearly decides it, name that decision's key in the body so `/merryn:answer --auto` can settle it. Never quietly
