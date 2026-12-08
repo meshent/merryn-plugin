@@ -147,14 +147,14 @@ One ticket at a time, up to `--max N` (default 3) or until context runs heavy or
      with the note. Never release `handoff` once the PR is open: `handoff` returns the item to `todo` with no
      lease, so the next `pull_work`, your own included, re-takes the item you just finished.
    - blocked on a merge conflict, or a PR the reviewer could not review: as 6a and 6c say.
-   - blocked on a decision: `outcome:"blocked", blockedReason, question:{title, question, body, options}`
+   - blocked on a decision: `outcome:"blocked", blockedReason, question:{title, ownerTitle, question, body, options}` (exactly one option `recommended: true`, or `needsPerson: true` and none)
      (the instance files the question and links it, so answering it unblocks the ticket).
    - could not start: `outcome:"abandon"` with the reason.
    The note says what landed, test counts per project (0 skipped or it is not verified), review findings
    fixed and surviving, and decisions made without a question (for the owner's veto). Every outcome passes
    `decisions:[<keys>]`, the decision keys the work relied on (the brief's **Knowledge**, or found since), so
    the instance records the citation; `unknownDecisions` in the answer names a key it does not hold.
-8. Follow-ups you found: `create_item {domain, kind:"task", tier, priority, title, body}`; work outside this
+8. Follow-ups you found: `create_item {domain, kind:"task", tier, priority, title, ownerTitle, body}`; work outside this
    domain's repositories goes to the domain that owns them, or to the coordinator as the charter says.
 Remove the worktree once its branch is pushed.
 

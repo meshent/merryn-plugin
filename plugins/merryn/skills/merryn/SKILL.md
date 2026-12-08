@@ -176,8 +176,9 @@ Open questions hold items. For each `list_open_questions` result:
    disagreement) or no decision covers it, leave it for the owner and put it in the close-out batch (Step 6).
    It stays on the desk: never put it to the owner yourself, in chat or through an interactive question tool.
    A decision only a person can make, and that no question item holds yet, is filed as one first
-   (`release(blocked, question)` from the lane, or `create_item` kind `question` with options and a
-   recommendation). The owner answers at the desk (`/merryn answer` with the plugin, the served `answer`
+   (`release(blocked, question)` from the lane, or `create_item` kind `question`), with an `ownerTitle` (8
+   words or fewer, no keys, no shouting, no emoji) and options of which exactly one is `recommended: true`, or
+   `needsPerson: true` and no options when only a person can check it (`_instance` › Filing for the owner). The owner answers at the desk (`/merryn answer` with the plugin, the served `answer`
    prompt without it), often in another session.
 4. Duplicates: answer the newer one with `mode: "filed"` and an `answer` that says it is a dedupe pointer:
    "Duplicate of <older key>; see its answer." `decidedBy` only ever names a decision item, never a question.

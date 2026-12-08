@@ -187,6 +187,15 @@ works for every field except on a question: its `question`, `title`, `options`, 
 the desk, so patching them needs the `admin` scope (a work token gets `forbidden`). File a question with
 everything in the one `create_item` call, or with `release {outcome:"blocked", question}`.
 
+**Filing for the owner (instances from release 20261202-2).** Set `ownerTitle` on every item you file and every
+question you raise: the short plain title the owner reads on the board, 8 words or fewer, no item keys, no capitals
+shouting, no emoji ("Pick the retry backoff for uploads", not "K12 — ⛔ BACKOFF DECISION NEEDED"). `title` stays as
+precise as the work needs; the board shows `ownerTitle` and falls back to `title`. A question offers `options` with
+exactly one `recommended: true` (never "(Recommended)" written into a label), or, when only a person can check the
+answer, sets `needsPerson: true` and offers no options. Anything else is refused when it is filed (`invalid-question`,
+or `invalid-owner-title`), with a message naming what is wrong: fix the call and file it again. Both rules hold for
+`create_item`, `update_item` (`ownerTitle`), `release`'s `question` and their REST twins.
+
 ### Knowledge
 | tool | purpose | scope | REST |
 |---|---|---|---|

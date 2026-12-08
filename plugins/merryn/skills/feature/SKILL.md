@@ -91,7 +91,7 @@ Vocabulary: **project**, **domains** (each with a charter), **tickets** (a featu
    `get_escalation_policy`): a decision in force outside every escalation category is followed and cited by key;
    an answered question on the same substance is followed; a question that blocks nothing and only confirms a
    reading of a decision is never a desk item. Otherwise push what you have and
-   `release {key, session, outcome:"blocked", blockedReason, question:{title, question, body, options}}`: the
+   `release {key, session, outcome:"blocked", blockedReason, question:{title, ownerTitle, question, body, options}}`: the
    instance files the question and links it to the feature, so answering it unblocks the feature. If a decision
    nearly decides it, name that decision's key in the body so `/merryn:answer --auto` can settle it. Never commit past
    the fork.

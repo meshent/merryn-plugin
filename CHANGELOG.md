@@ -4,6 +4,14 @@ The `merryn` plugin's notable changes, newest first. The version is `plugins/mer
 This repository has no release train: each change that alters what the plugin does sets the next version there, in
 the same pull request, and adds its entry here.
 
+## 0.3.19: owner titles and question options
+- Every item filed and every question raised carries an `ownerTitle`: the short plain title the owner reads on the
+  board (8 words or fewer, no item keys, no shouting, no emoji); `title` stays as precise as the work needs. A question
+  offers `options` with exactly one `recommended: true`, or sets `needsPerson: true` with no options when only a
+  person can check the answer. Instances from release 20261202-2 refuse anything else (`invalid-owner-title`,
+  `invalid-question`). The instance contract gains *Filing for the owner*; the loop, run, groom, feature and lane
+  skills pass `ownerTitle` wherever they file.
+
 ## 0.3.18: digest pages
 - New `/merryn:digest` skill: rewrites a project's three digest pages (Executive summary, Project overview, Rulebook)
   at `outputs/<project>/digest/` from `get_digest_inputs` alone, with a word budget per page, the bundle's as-of line
