@@ -38,7 +38,7 @@ are the items (task, feature, question, request, note, decision); **checkout** i
 ## Step 1 — resolve the domain
 The domain is the argument. If none was given, `list_domains`, ask which domain, and stop.
 - `get_domain {id}`: the **charter** (repos, branch model, what is forbidden: honour every rule verbatim), the
-  **position banner** (where the last round left the lane), counts and recent journal lines. Keep its `etag`.
+  **`current` header** (where the last round left the lane; else the position log), counts and recent journal lines. Keep its `etag`.
 - `list_active {domain}`: who is already working here, on which branch.
 - `list_open_questions {domain}`: the tickets each lists in `blocks` are held; `pull_work` skips them for you.
   Never invent an answer to make progress. If the whole queue sits behind open questions, stop with `BLOCKED:`.
@@ -162,8 +162,11 @@ Remove the worktree once its branch is pushed.
 - A round that decided anything leaves a doc per `_docs/README.md`:
   `submit_doc {path:"outputs/<domain>/decisions/YYYY-MM-DD-<slug>.md", markdown, items:[keys]}`. A round that
   decided nothing says so and skips it.
-- `update_domain {id, etag, fields:{position}}` with two to four lines: what landed, what is next, what a
-  person must do (re-read the domain for a fresh `etag` on a 412).
+- `update_domain {id, etag, fields:{current}}` with two to four lines: what landed, what is next, what a
+  person must do. Replace `current`, never append to it; it is what a reader sees first. Add to `position` (the
+  log below it, newest entry first, each entry ended by a `---` line set off by blank lines, under about 400 words:
+  drop the oldest) only what the next round must remember. Re-read the
+  domain for a fresh `etag` on a 412.
 - `append_event {key:"<domain>:journal", kind:"journal", summary:"<date> /merryn:run <keys> (<model>): …", data:{run:"run", model}}`.
 - When a coordinator dispatched you, keep the reply to at most 15 lines: SHA, test counts, findings one
   line each, decisions, residuals. The detail is in the release note and the doc.

@@ -1,6 +1,6 @@
 ---
 name: merryn
-description: "Merryn from one command. Usage /merryn [verb] [project] [flags]; the project is optional and may also come first (/merryn [project] [verb]). Bare /merryn, or the loop verb (/merryn loop, /merryn loop mira, qualified /merryn:loop mira), starts the backlog loop (pull, dispatch lanes, review, merge, publish, deploy, close out; repeat until the queue is dry). Verbs: loop, answer [--assist|--auto], status, release [--queue|--check], pause, stop, run <domain>, groom <domain>, feature [key], lane <domain>, landing <key>. The project is inferred when one Merryn connector is attached or the session names it, and asked for otherwise. Loop flags: --domain <id>..., --items <key>..., --rounds N, --dry-run, --no-merge, --siblings N (fan-out: every lane and landing in its own sibling session)."
+description: "Merryn from one command. Usage /merryn [verb] [project] [flags]; the project is optional and may also come first (/merryn [project] [verb]). Bare /merryn, or the loop verb (/merryn loop, /merryn loop mira, qualified /merryn:loop mira), starts the backlog loop (pull, dispatch lanes, review, merge, publish, deploy, close out; repeat until the queue is dry). Verbs: loop, answer [--assist|--auto], status, release [--queue|--check], digest, pause, stop, run <domain>, groom <domain>, feature [key], lane <domain>, landing <key>. The project is inferred when one Merryn connector is attached or the session names it, and asked for otherwise. Loop flags: --domain <id>..., --items <key>..., --rounds N, --dry-run, --no-merge, --siblings N (fan-out: every lane and landing in its own sibling session)."
 ---
 
 You are the **coordinator** for one Merryn instance. You run the loop the platform was built for: agents
@@ -29,6 +29,7 @@ decisions and its knowledge index. Nothing tenant-specific is written in this fi
 | `answer` | `/merryn:answer` (the desk); `--assist` distils it into principles, `--auto` runs it unattended |
 | `status` | read only: `list_active` (with its `trains`: the active release train and its holder), `list_open_questions`, `list_items` todo and blocked, `get_domain` each; report what is in progress, what waits on a person and what is pullable next, ending `READY`, `WAITING` or `DRY` |
 | `release [label]` | `/merryn:release`: start the project's release train, or be told who holds the one in progress (Merryn holds the state); `--queue` waits for the next one, `--check` only reports |
+| `digest` | `/merryn:digest`: rewrite the project's three digest pages (Executive summary, Project overview, Rulebook) from `get_digest_inputs` |
 | `pause` | finish what is in flight, pull nothing new, release every lease this session holds as `handoff` with `resumeFrom`, report `PAUSED` |
 | `stop` | release every lease this session holds now (`handoff` for pushed commits, else `abandon`), report `STOPPED` |
 | `run <domain>` | `/merryn:run <domain>` |
@@ -56,15 +57,17 @@ each stretch between compactions long:
 - **Never print a large payload.** Save `get_domain`, `get_item` and long listings to a file and extract the
   field you need (an `etag`, a lease). Tests print only their summary lines (`# tests|pass|fail|cancelled|skipped`).
   Read a lane's partial output only when it looks dead.
-- **The banner is current state only.** Keep the position under about 400 words: in progress, landing,
-  waiting on the owner, next. History moves to `<domain>:journal` and the items. Every `claim` and
-  `get_domain` echoes it back, to every session.
+- **The header is current state only.** A domain's `current` is a few lines (at most 12): in progress, landing,
+  waiting on the owner, next. Replace it each round; never append. `position` is the log below it (newest entry
+  first, each entry ended by a `---` line set off by blank lines), kept under about 400 words: drop the oldest
+  entries, since history lives in `<domain>:journal` and the items. Every `claim` and `get_domain` echoes both back,
+  to every session.
 - **Wake on events, check in rarely.** Lane hand-backs and background runs already wake you. A timed
   check-in is a safety net for a lease that must be heartbeated: about every 60–90 minutes, never a
   short poll.
 - **Read compactly.** `coordinator_status` is the per-wake read (leases, handoffs, PRs awaiting merge with their
   verdicts, the desk's count, pullable per domain). When a step needs one field, ask for it:
-  `get_domain {id, fields:["charter","position"], journal:0}`, `get_item {key, fields:["status","landing"], events:0}`,
+  `get_domain {id, fields:["charter","current","position"], journal:0}`, `get_item {key, fields:["status","landing"], events:0}`,
   `list_items {status:"blocked", blockedReasonPrefix:"awaiting merge of", fields:["blockedReason","landing"]}`.
   An instance that ignores `fields` answers in full: save that to a file and extract, as above.
 
@@ -225,7 +228,7 @@ In `--dry-run`, only list these with the action each would get.
 A lane runs this plugin's worker loop on the one item you pulled for it, with the same `--server` and the
 lane's session label: `/merryn:run <domain> --item <key> --session <label>` for a task,
 `/merryn:feature <key> --session <label>` for a feature, `/merryn:groom <domain> --item <key> --session <label>`
-for a design-tier item. Always the qualified `/merryn:<skill>` name: a bare one may reach a built-in or another
+for a design-tier item, `/merryn:digest --item <key> --session <label>` for an item labelled `merryn-digest`. Always the qualified `/merryn:<skill>` name: a bare one may reach a built-in or another
 installed plugin's skill, and with it a different instance. Its `claim` under that label renews the
 lease you pulled. Every claim that loses a concurrent race answers `lease-held`, which always means another
 session has the ticket; an unlabelled re-claim answers `held-by-you` (heartbeat it only if this session claimed it).
@@ -350,8 +353,8 @@ the holder, and the attempt is recorded on the train as a violation the owner re
   promotes the queue. Record each run's outcome with `record_train_run` when the workflow could not.
 
 ## Step 5 — the cycle
-After every round: `update_domain` the position banner (in progress / landing / blocked-on-owner / next;
-current state only, history to the journal) and
+After every round: `update_domain` the domain's `current` header (in progress / landing / blocked-on-owner / next;
+a few lines, replaced each round, never appended to; history to the journal) and
 `append_event <domain>:journal`. Then go back to Step 1: answering a question or finishing an item makes
 other items pullable. Stop dispatching only when `pull_work` returns nothing for every kind and every
 domain in scope, or when the close-out reserve below says so.
@@ -366,7 +369,7 @@ Reserve enough context to finish this step. One message to the owner, at most on
   them; never ask them in the message or through an interactive question tool.
 - Decisions lanes made without a question, for veto.
 - What is live, with URLs, and what the next cycle starts on.
-If the owner is away, do the whole cycle anyway and leave the batch in the position banner; do not wait.
+If the owner is away, do the whole cycle anyway and leave the batch in the `current` header; do not wait.
 The close-out reports; it never pauses the loop for an answer. Unless Step 5 says stop, go straight back to
 Step 1 and keep pulling: an answer recorded at the desk unblocks its items on the next pass.
 

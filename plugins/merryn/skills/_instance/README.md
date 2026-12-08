@@ -82,9 +82,9 @@ One line each: what it does · scope · REST twin (relative to `/api/v1`).
 | tool | purpose | scope | REST |
 |---|---|---|---|
 | `list_projects` | the projects on this instance, home first, with each one's domain ids | read | `GET /projects` |
-| `list_domains` | every domain with its project, position banner and repo policy (`project` narrows it) | read | `GET /domains` |
-| `get_domain` | one domain: the binding charter, position banner, repo policy, counts, recent journal, ETag. Compact: `fields` (domain fields such as `charter`, `position`, `repoPolicy`, `files`, `loop`, `review`, or `counts`, `notes`, `journal`; `id` and `etag` always, unknown names come back in `unknownFields`) and `journal` (lines, 0-50, default 8); with neither, the full answer as before | read | `GET /domains/{id}?fields=…&journal=N` |
-| `update_domain` | patch a domain with its ETag; lanes may change position, flags, lastActivity; every other field (title, repo, repos, charter, charterSummary, repoPolicy, queues) needs admin | work (admin for other fields) | `PATCH /domains/{id}` with `If-Match` |
+| `list_domains` | every domain with its project, `owns` line, `current` header, position log and repo policy (`project` narrows it) | read | `GET /domains` |
+| `get_domain` | one domain: the binding charter, `owns` line, `current` header, position log, repo policy, counts, recent journal, ETag. Compact: `fields` (domain fields such as `charter`, `position`, `repoPolicy`, `files`, `loop`, `review`, or `counts`, `notes`, `journal`; `id` and `etag` always, unknown names come back in `unknownFields`) and `journal` (lines, 0-50, default 8); with neither, the full answer as before | read | `GET /domains/{id}?fields=…&journal=N` |
+| `update_domain` | patch a domain with its ETag; lanes may change current (a few lines on where the domain stands, replaced each run), position (the log below it), flags, lastActivity; every other field (title, repo, repos, charter, charterSummary, owns (one line: what the domain owns), repoPolicy, queues) needs admin | work (admin for other fields) | `PATCH /domains/{id}` with `If-Match` |
 
 ### Items (tickets, features, questions, requests, notes, decisions)
 | tool | purpose | scope | REST |
@@ -198,6 +198,7 @@ everything in the one `create_item` call, or with `release {outcome:"blocked", q
 | tool | purpose | scope | REST |
 |---|---|---|---|
 | `submit_doc` | submit markdown at a docs-repository path, linked to items; the mirror commits it | work | `POST /docs` |
+| `get_digest_inputs` | one project's digest facts: decisions in force, the desk, each domain's charter summary and newest position entry, counts, blocked and recently done work, releases since the last digest, the current digest pages, `changed` (what is new against them) and `asOf` (the line each page carries). Lists are capped; `omitted` counts the rest. The `digest` skill writes the pages from it | read | `GET /digest/inputs?project=` |
 | `mirror_status` | the docs still waiting for the mirror (up to 100) | read | `GET /mirror/status` (mirror configuration, last run and commit, last error, conflicts and a pending count; the pending docs themselves: `GET /docs?status=pending&limit=500`) |
 | `append_event` | a journal line on an item (note, commit, status) or on `<domain>:journal` (kind journal). Data keys only the server writes (`approver`, `approvalBackfilled`, `via`, `ticketComment`, `tool`, `comment`, any case) are dropped and named in the answer's `stripped` | work | `POST /items/{key}/events` |
 
