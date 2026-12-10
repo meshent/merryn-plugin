@@ -20,7 +20,8 @@ Vocabulary: **project**, **domains** (each with a charter), **tickets**, **check
 - `--item <key>` (a dispatcher such as `/merryn` naming one design-tier ticket it has already pulled):
   `claim {key, session, branch}` instead of `pull_work`, then `route_item {key}` (Step 2), and work only that
   ticket: Step 1 for the charter and the record, the design-tier paragraph of Step 3 on it, then Steps 4 and 5.
-  If `route_item` assigns it to a different model than this session's, release it `abandon` with the note
+  If `route_item` assigns it to a different model than this session's (one yours does not stand in for:
+  `decision.standIns`, the instance contract's *Stand-ins*), release it `abandon` with the note
   "routed to <model>: <reason>", name that model in the handoff and stop; never work it, and never leave it
   held.
   Grooming the rest of the queue is left to a run without `--item`. `--session <label>` takes the dispatcher's
@@ -82,7 +83,7 @@ The domain is the argument. If none was given, `list_domains`, ask which domain,
 
 ## Step 2 — routing check
 `route_item {key}` on the design-tier tickets you might work. When the policy assigns them to a different
-model than the one this session runs on, groom around them and name that model in the handoff instead of
+model than the one this session runs on (and yours is not in `decision.standIns` at your effort), groom around them and name that model in the handoff instead of
 working them badly.
 
 ## Step 3 — groom (keep the queue true)

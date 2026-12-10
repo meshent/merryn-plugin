@@ -4,6 +4,15 @@ The `merryn` plugin's notable changes, newest first. The version is `plugins/mer
 This repository has no release train: each change that alters what the plugin does sets the next version there, in
 the same pull request, and adds its entry here.
 
+## 0.3.20: stand-ins (a comparable model takes routed work)
+- The instance contract gains *Stand-ins*: when the catalogue says a family is comparable with another from an effort
+  up (`list_models` → `standIns`, e.g. Gemini Neon from `high` for Opus), a rule or default naming the other family is
+  yours at that effort. `/merryn:run` counts it when it derives its tiers from the policy, and run, lane, groom and
+  feature no longer hand off a ticket `route_item` routes elsewhere when `decision.standIns` names your model at your
+  effort. So an Antigravity agent on Gemini Neon at high pulls Opus-routed tickets instead of abandoning them.
+  Instances from the release that adds stand-ins answer `standIns`; on an older one the list is absent and nothing
+  changes.
+
 ## 0.3.19: owner titles and question options
 - Every item filed and every question raised carries an `ownerTitle`: the short plain title the owner reads on the
   board (8 words or fewer, no item keys, no shouting, no emoji); `title` stays as precise as the work needs. A question

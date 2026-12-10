@@ -141,8 +141,10 @@ registered with two instances checks in with both); `MERRYN_CAN_DISPATCH=opus,ha
 harness reports it can hand work to. On Windows the hook runs under whichever shell Claude Code uses (Git Bash,
 or PowerShell without it); it is exec-form (`node <script>`), so neither matters.
 
-Harnesses without hooks (claude.ai, ChatGPT, Codex, Cursor) are covered by the instance itself: the served
-`loop` prompt's first step calls `check_in` with `source: "self"`.
+Harnesses without hooks (claude.ai, ChatGPT, Codex, Cursor, Antigravity) are covered by the instance itself: the
+served `loop` prompt's first step calls `check_in` with `source: "self"`. Such a session should report its model id
+and the effort it runs at: a catalogue stand-in (an Antigravity agent on Gemini Neon at `high` taking Opus-routed
+work) is decided on them.
 
 ## Another tenant
 

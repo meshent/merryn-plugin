@@ -222,7 +222,15 @@ or `invalid-owner-title`), with a message naming what is wrong: fix the call and
 | tool | purpose | scope | REST |
 |---|---|---|---|
 | `get_policy` | a domain's routing policy, if one is configured (null is normal) | read | `GET /domains/{id}/policy` |
-| `route_item` | evaluate one item against its domain's routing policy; read-only, claims nothing | read | `POST /items/{key}/route` |
+| `route_item` | evaluate one item against its domain's routing policy; read-only, claims nothing; `decision.standIns` lists the models that may take it in the routed model's place | read | `POST /items/{key}/route` |
+
+**Stand-ins.** The catalogue can say that one model family is comparable with another from an effort up
+(`list_models` → `standIns`: `{model, for, minEffort, reason}`, e.g. Gemini Neon from `high` for Opus). A rule or
+default that names `for` is then **yours** when you run `model` at `minEffort` or above: pull it, keep it, and work it
+at the effort the rule asks for (or the nearest your model lists). Your effort is the one you run at; none reported
+means the catalogue default (`high`). The check-in guidance says it in words (*Stand-in: neon at high stands in for
+opus here*), and `route_item`'s `decision.standIns` lists them per item. It is one-way: `for` never takes `model`'s
+work through it. "A different model" anywhere in these skills means one your model is not and does not stand in for.
 
 ## REST only
 `GET /me`, `GET /ping`, `GET /tickets` and `GET /tickets/{key}` (the ticket table: filters, `sort`, `dir` and
