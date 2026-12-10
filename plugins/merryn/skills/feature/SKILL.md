@@ -44,7 +44,7 @@ Vocabulary: **project**, **domains** (each with a charter), **tickets** (a featu
   Eligible: no live lease, every `dependsOn` ticket is `done`, and no open question holds it (its `blocks`,
   or the feature's `links.questions`). Order by `priority`.
 - **Routing.** `route_item {key}`: when the policy assigns a different model than the one this session runs
-  on, leave that feature for that model and name it in the report.
+  on (and yours is not in `decision.standIns` at your effort), leave that feature for that model and name it in the report.
 - **Concurrency.** Features cluster in a few host repositories. Never work two features in the same
   repository at once. `list_active {repo}` first: another lane already in that repository is worked around
   knowingly (separate branch, disjoint files, said in the report) or waited for.

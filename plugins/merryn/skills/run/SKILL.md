@@ -47,7 +47,9 @@ The domain is the argument. If none was given, `list_domains`, ask which domain,
   it; do not relitigate it.
 
 ## Step 2 — which tickets are yours (routing, never hard-coded)
-- Your model is the one this session runs on (the instance's instructions name it).
+- Your model is the one this session runs on (the instance's instructions name it), and every model it stands in
+  for at the effort you run at (the instance contract's *Stand-ins*: the check-in guidance's *Stand-in* line, or
+  `list_models` → `standIns`). Below, "names your model" includes a rule or default that names one of those.
 - `--item <key>` (a dispatcher naming one ticket): `claim {key, session, branch}` instead of pulling, then
   `route_item {key}` as below, and work only that ticket. `--session <label>` takes the dispatcher's label; a
   claim under the label that already holds the ticket renews it.
@@ -72,7 +74,8 @@ The domain is the argument. If none was given, `list_domains`, ask which domain,
   same repository). Overlap is allowed; not knowing is not: if another lane is in the same repository, keep to
   your own branch and files and say so in the report. `pulled:false` lists why candidates were skipped; if
   every reason is `blocked-by-question` or `dependencies-unmet`, the lane is blocked.
-- `route_item {key}` on what you hold. If a kind or keyword rule routes it to a different model, release it
+- `route_item {key}` on what you hold. If a kind or keyword rule routes it to a different model (not yours, and
+  your model at your effort is not in `decision.standIns`), release it
   `abandon` with the note "routed to <model>: <reason>" and stop the lane (pulling again would return the same
   ticket); name that model in the handoff.
 
