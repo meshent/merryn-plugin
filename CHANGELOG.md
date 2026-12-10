@@ -4,6 +4,11 @@ The `merryn` plugin's notable changes, newest first. The version is `plugins/mer
 This repository has no release train: each change that alters what the plugin does sets the next version there, in
 the same pull request, and adds its entry here.
 
+## 0.3.21: stand-ins, generic and self-reported
+- The instance contract's *Stand-ins* names no model family (the served copy must name none), and tells every session
+  to report its own model id and effort on `check_in`: the instance only knows what a session tells it, so a session
+  that reports no model is never counted as a runner of the family it stands in for.
+
 ## 0.3.20: stand-ins (a comparable model takes routed work)
 - The instance contract gains *Stand-ins*: when the catalogue says a family is comparable with another from an effort
   up (`list_models` → `standIns`, e.g. Gemini Neon from `high` for Opus), a rule or default naming the other family is

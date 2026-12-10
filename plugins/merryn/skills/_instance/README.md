@@ -225,12 +225,14 @@ or `invalid-owner-title`), with a message naming what is wrong: fix the call and
 | `route_item` | evaluate one item against its domain's routing policy; read-only, claims nothing; `decision.standIns` lists the models that may take it in the routed model's place | read | `POST /items/{key}/route` |
 
 **Stand-ins.** The catalogue can say that one model family is comparable with another from an effort up
-(`list_models` → `standIns`: `{model, for, minEffort, reason}`, e.g. Gemini Neon from `high` for Opus). A rule or
+(`list_models` → `standIns`: `{model, for, minEffort, reason}`: family A from `high` stands in for family B). A rule or
 default that names `for` is then **yours** when you run `model` at `minEffort` or above: pull it, keep it, and work it
-at the effort the rule asks for (or the nearest your model lists). Your effort is the one you run at; none reported
-means the catalogue default (`high`). The check-in guidance says it in words (*Stand-in: neon at high stands in for
-opus here*), and `route_item`'s `decision.standIns` lists them per item. It is one-way: `for` never takes `model`'s
-work through it. "A different model" anywhere in these skills means one your model is not and does not stand in for.
+at the effort the rule asks for (or the nearest your model lists). You know your own model and effort; the instance
+only knows what you tell it, so report both on `check_in` (`model`, `effort`). None reported means the catalogue
+default (`high`) for the effort, and no model means the registry cannot count you as a runner. The check-in guidance
+says a stand-in in words (*Stand-in: A at high stands in for B here*), and `route_item`'s `decision.standIns` lists
+them per item. It is one-way: `for` never takes `model`'s work through it. "A different model" anywhere in these
+skills means one your model is not and does not stand in for.
 
 ## REST only
 `GET /me`, `GET /ping`, `GET /tickets` and `GET /tickets/{key}` (the ticket table: filters, `sort`, `dir` and
