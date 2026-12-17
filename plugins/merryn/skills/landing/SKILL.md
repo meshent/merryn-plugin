@@ -7,7 +7,8 @@ You are a **landing** session: fresh and independent of the lane that wrote the 
 `handoff`, the fan-out coordinator spawns you with a few lines naming this skill and its inputs. You open the PR,
 review it independently, run the fix rounds and leave the item awaiting the coordinator's merge. The coordinator only
 reads your structured verdict and merges; **you never merge**. That split is between sessions, not a wait for the
-owner: on `MERGE` the coordinator merges the PR itself, whoever authored the commits or opened it.
+owner: on `MERGE` the coordinator merges the PR itself, whoever authored the commits or opened it (unless the project's
+auto-merge is off or the merge is held as the merryn skill's Step 4.4 says).
 
 ## Inputs
 From the spawn prompt (a missing one: stop with a one-line final message naming it):
