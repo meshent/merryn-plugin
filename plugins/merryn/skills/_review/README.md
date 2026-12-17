@@ -30,6 +30,12 @@ to them but never relax them.
 ## Before merge: the independent reviewer
 A reviewer that did not author the change verifies the pull request from a clean checkout: it builds, runs
 the tests (0 skipped), checks the security surface and the charter, and confirms the branch merges cleanly into
-the base. It posts a **comment review** (not an approval, which an author's own account cannot give) that ends
-with exactly one verdict line: `MERGE` or `DO NOT MERGE`. The merge body cites that review. Findings the
-reviewer marks non-blocking go onto the item as a note for the next round.
+the base. It posts a **comment review** that ends with exactly one verdict line: `MERGE` or `DO NOT MERGE`. The
+merge body cites that review. Findings the reviewer marks non-blocking go onto the item as a note for the next round.
+
+GitHub refuses an *approving review* from the PR's author, which is why reviews are comment reviews. It does not stop
+the author's account from merging, and merging needs no approval unless branch protection requires one. A PR is
+ready when CI is green with 0 skipped, this review ends `MERGE` on the PR's current head SHA, and the merge-tree
+against the base is clean: whoever holds the item's landing lease then merges it without the owner, whoever authored
+the commits or opened the PR, unless the project's auto-merge is off, the run is `--no-merge`, or a charter or a
+decision in force reserves merges. Only a merge the git host actually refuses goes to the owner, with the refusal text.
