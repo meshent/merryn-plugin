@@ -127,20 +127,27 @@ One ticket at a time, up to `--max N` (default 3) or until context runs heavy or
       project, the review findings fixed and surviving, and the decisions taken without a question (for the owner's
       veto). Use the repository's PR template when it has one.
    c. **Independent review**: a reviewer agent that did not write the code, briefed with the code (the PR and its
-      merged tree) and the ticket, not your conclusions. It posts a *comment* review on the PR (never a formal
-      approval) that ends `MERGE` or `DO NOT MERGE`. Fix what it confirms, push, rerun the suites and review again,
+      merged tree) and the ticket, not your conclusions. It posts a *comment* review on the PR (never an approving
+      review) that ends `MERGE` or `DO NOT MERGE`. Fix what it confirms, push, rerun the suites and review again,
       with the same two-round cap as `_review/README.md`; what survives goes in the PR body and the release note.
       If the reviewer fails once the PR is open (it dies, or cannot post), never self-review in its place and
       never release `handoff`: release `blocked` with blockedReason `"awaiting merge of <PR URL>"`, no `landing`,
       and a note that starts `UNREVIEWED:`, so nothing merges it on a verdict that does not exist.
-   d. **Merge** only when the charter, or the owner in writing on the item or the desk, lets this session merge,
-      and never a PR you authored. A PR this session opened in b is one it authored, so working alone you always
-      end here: release `blocked` with blockedReason `"awaiting merge of <PR URL>"` and the structured `landing`
-      (point 7).
+   d. **Merge** on `MERGE` yourself: you hold the lease, so you land it. A ready PR (CI green with 0 skipped, the
+      comment review ending `MERGE` on the PR's current head SHA, a clean merge-tree against the base) merges
+      without the owner, whoever authored the commits or opened the PR. GitHub refuses an *approving review* from
+      the PR's author, which is why reviews are comment reviews. It does not stop the author's account from
+      merging. Merge your own PR on MERGE like any other, as the merryn skill's Step 4.4 says, and `record_change`
+      it as merged. A PR waits instead only when the charter reserves merges, a decision in force says otherwise,
+      a `DO NOT MERGE` survives the cap, or the git host actually refuses the merge: then release `blocked` with
+      blockedReason `"awaiting merge of <PR URL>"` and the structured `landing` (point 7), and put the
+      refusal text or the reason in the note.
 7. **Release, always** (in a `finally`, even on failure):
    - `done` only when every acceptance criterion is met and nothing is left to land (no PR, merge, publish or
      deploy still to come): `release {key, session, outcome:"done", commits:["<repo>@<sha>"], note}`.
-   - **the normal end of a ticket with an open PR**: `outcome:"blocked", blockedReason:"awaiting merge of <PR URL>",
+   - after a merge: `done` with the merge commit when nothing else is left (where a release train publishes, the
+     train ships it; say so in the note), else `handoff` naming what remains (a publish, a pin bump).
+   - **a PR that waits** (point 6d): `outcome:"blocked", blockedReason:"awaiting merge of <PR URL>",
      landing:{prUrl, headSha, baseSha, verdict:"MERGE"|"DO_NOT_MERGE", reviewUrl, tests:{passed, failed, skipped}}`,
      with the note. A blocked item is never pulled, so your own next `pull_work` does not re-take it; the loop's
      Step 1 resumes it once the PR has merged. An instance that refuses `landing` (an older one): put
@@ -187,8 +194,8 @@ Emit `BLOCKED:`, never `NEXT:`, when the next step needs a person: a wrong `NEXT
 ## Invariants
 - Never work a ticket you have not pulled; one live lease per session label; release always.
 - Never push the default branch; open a PR only from your own work branch into the base the charter's branch
-  model names (`release` where a release train publishes, else the default branch); never merge a PR you
-  authored; never dispatch a workflow; never set `Version*` / `PackageVersion`; never handle, print or commit a
+  model names (`release` where a release train publishes, else the default branch); merge a ready PR
+  yourself (a `MERGE` on its current head SHA), whoever authored it; never dispatch a workflow; never set `Version*` / `PackageVersion`; never handle, print or commit a
   credential; explicit minimum package versions, never `*`.
 - Nothing tenant-specific in a platform core package; tenant values live in the tenant's host and config.
 - Tests with every change. A skipped test is not verified. A claim without a falsifying test is an opinion.

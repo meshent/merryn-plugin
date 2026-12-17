@@ -4,6 +4,24 @@ The `merryn` plugin's notable changes, newest first. The version is `plugins/mer
 This repository has no release train: each change that alters what the plugin does sets the next version there, in
 the same pull request, and adds its entry here.
 
+## 0.3.22: merge when ready
+- A ready PR merges without the owner. The merryn skill's Step 4.4 makes merging on `MERGE` the default: ready means
+  CI green with 0 skipped, the independent comment review ending `MERGE` on the PR's current head SHA and a clean
+  merge-tree against the base, whoever authored the commits or opened the PR. A PR waits for the owner only when the
+  run is `--no-merge`, the charter reserves merges, a decision in force says otherwise, a `DO NOT MERGE` needs a
+  decision, or the git host actually refuses the merge (that refusal goes to the close-out batch verbatim).
+- "A PR you authored" is gone from the wait-for-owner list, and the self-approval sentence is replaced: GitHub refuses
+  an *approving review* from the PR's author, which is why reviews are comment reviews; it does not stop the author's
+  account from merging. Every PR a session opens goes out under its owner's account, so the old wording held every PR.
+- Step 1 merges a still-open PR whose structured `MERGE` is on its current head SHA (one a standalone run opened, say)
+  instead of listing it for the owner. Step 6 lists only PRs a merge was refused on or that `--no-merge`, a reserving
+  charter or decision holds, with the reason. New invariant: "Ready PRs merge without the owner. 'Waiting on the owner
+  to merge' is a fault to report, not a state to leave."
+- `/merryn:run` and `/merryn:feature` merge their own PR on `MERGE` (step d) and release `done` after the merge, or
+  `handoff` naming a publish still owed; feature's `unmerged` seams are landing work, not a person's decision.
+  `/merryn:landing` still never merges (the coordinator does, without the owner), and the review contract says what
+  makes a PR ready and who merges it.
+
 ## 0.3.21: stand-ins, generic and self-reported
 - The instance contract's *Stand-ins* names no model family (the served copy must name none), and tells every session
   to report its own model id and effort on `check_in`: the instance only knows what a session tells it, so a session

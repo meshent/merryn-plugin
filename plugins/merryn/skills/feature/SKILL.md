@@ -116,22 +116,29 @@ Vocabulary: **project**, **domains** (each with a charter), **tickets** (a featu
       project, the review findings fixed and surviving, and the decisions taken without a question (for the owner's
       veto). Use the repository's PR template when it has one.
    c. **Independent review**: a reviewer agent that did not write the code, briefed with the code (the PR and its
-      merged tree) and the feature, not your conclusions. It posts a *comment* review on the PR (never a formal
-      approval) that ends `MERGE` or `DO NOT MERGE`. Fix what it confirms, push, rerun the suites and review again,
+      merged tree) and the feature, not your conclusions. It posts a *comment* review on the PR (never an approving
+      review) that ends `MERGE` or `DO NOT MERGE`. Fix what it confirms, push, rerun the suites and review again,
       with the same two-round cap as `_review/README.md`; what survives goes in the PR body and the release note.
       If the reviewer fails once the PR is open (it dies, or cannot post), never self-review in its place and
       never release `handoff`: release `blocked` with blockedReason `"awaiting merge of <PR URL>"`, no `landing`,
       and a note that starts `UNREVIEWED:`, so nothing merges it on a verdict that does not exist.
-   d. **Merge** only when the charter, or the owner in writing on the item or the desk, lets this session merge,
-      and never a PR you authored. A PR this session opened in b is one it authored, so working alone you always
-      end here: release `blocked` with blockedReason `"awaiting merge of <PR URL>"` and the structured `landing`
-      (point 10).
+   d. **Merge** on `MERGE` yourself: you hold the lease, so you land it. A ready PR (CI green with 0 skipped, the
+      comment review ending `MERGE` on the PR's current head SHA, a clean merge-tree against the base) merges
+      without the owner, whoever authored the commits or opened the PR. GitHub refuses an *approving review* from
+      the PR's author, which is why reviews are comment reviews. It does not stop the author's account from
+      merging. Merge your own PR on MERGE like any other, as the merryn skill's Step 4.4 says, and `record_change`
+      it as merged. A PR waits instead only when the charter reserves merges, a decision in force says otherwise,
+      a `DO NOT MERGE` survives the cap, or the git host actually refuses the merge: then release `blocked` with
+      blockedReason `"awaiting merge of <PR URL>"` and the structured `landing` (point 10), and put the
+      refusal text or the reason in the note.
 10. **Release, always.** Every outcome carries a note (what landed, tests per project, review findings fixed and
    surviving, decisions made without a question for veto) and `decisions:[<keys>]`, the decision keys the work
    relied on.
    - `done` only when every criterion is met, survived review, and nothing is left to land (no PR, merge,
      publish or deploy still to come).
-   - **the normal end of a built feature with an open PR**: `outcome:"blocked", blockedReason:"awaiting merge of
+   - after a merge: `done` with the merge commit when nothing else is left (where a release train publishes, the
+     train ships it; say so in the note), else `handoff` naming what remains (a publish, a pin bump).
+   - **a PR that waits** (point 9d): `outcome:"blocked", blockedReason:"awaiting merge of
      <PR URL>", landing:{prUrl, headSha, baseSha, verdict:"MERGE"|"DO_NOT_MERGE", reviewUrl, tests:{passed, failed,
      skipped}}`. A blocked feature is never pulled or claimed again by this run; the loop's Step 1 resumes it once
      the PR has merged. An instance that refuses `landing` (an older one): put `VERDICT=<MERGE|DO NOT MERGE>
@@ -149,8 +156,10 @@ Vocabulary: **project**, **domains** (each with a charter), **tickets** (a featu
    omits them; see `${CLAUDE_PLUGIN_ROOT}/skills/_instance/README.md`). That domain's `/merryn:groom` folds it
    into its queue.
 2. `unpublished` seams: name them in the release note; publishing is landing work, not a request.
-3. `unmerged` seams: a merge is a person's decision. Look for an open question that already asks for it
-   (`list_open_questions`) and add to it rather than filing a duplicate.
+3. `unmerged` seams: merging them is landing work, not a person's decision. A seam with an open PR that carries
+   a `MERGE` verdict is merged by whoever lands it (the coordinator, or the session holding that item's lease):
+   name the PR in the release note. A seam with no PR yet is a request on the owning domain, as point 1 files it,
+   with `level:"unmerged"`.
 4. `release {key, session, outcome:"blocked", blockedReason:"<each seam and its level, with the request keys>"}`.
    The owning domain's `/merryn:groom` returns the feature to `todo` once its seams are where the consumer gets them.
 5. Move to the next eligible feature. A blocked feature is a normal outcome, not a failure.
@@ -169,8 +178,8 @@ When another feature is eligible and PRs are open, `NEXT:` still names it; list 
 ## Invariants
 - Never work a ticket you have not pulled; one live lease per session label; release always.
 - Never push the default branch; open a PR only from your own work branch into the base the charter's branch
-  model names (`release` where a release train publishes, else the default branch); never merge a PR you
-  authored; never dispatch a workflow; never set `Version*` / `PackageVersion`; never handle, print or commit a
+  model names (`release` where a release train publishes, else the default branch); merge a ready PR
+  yourself (a `MERGE` on its current head SHA), whoever authored it; never dispatch a workflow; never set `Version*` / `PackageVersion`; never handle, print or commit a
   credential; explicit minimum package versions, never `*`.
 - Nothing tenant-specific in a platform core package; tenant values live in the tenant's host and config.
 - Tests with every change. A skipped test is not verified. A claim without a falsifying test is an opinion.

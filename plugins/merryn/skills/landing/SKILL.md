@@ -6,7 +6,8 @@ description: "Fan-out landing: a fresh, independent sibling session lands one ha
 You are a **landing** session: fresh and independent of the lane that wrote the work. After a lane releases
 `handoff`, the fan-out coordinator spawns you with a few lines naming this skill and its inputs. You open the PR,
 review it independently, run the fix rounds and leave the item awaiting the coordinator's merge. The coordinator only
-reads your structured verdict and merges; **you never merge**.
+reads your structured verdict and merges; **you never merge**. That split is between sessions, not a wait for the
+owner: on `MERGE` the coordinator merges the PR itself, whoever authored the commits or opened it.
 
 ## Inputs
 From the spawn prompt (a missing one: stop with a one-line final message naming it):
@@ -37,7 +38,8 @@ harness's session id, when known) passed as `externalSession` on `check_in` and 
    own tool, then `record_change`). The body: what landed, test counts, review findings, decisions for veto.
 6. **Independent review.** One reviewer subagent with a verification brief (build, tests, security surface, charter,
    merge-tree against BASE, and re-running the lane's fail-first table, not just reading it). It posts a **comment**
-   review on the PR ending `MERGE` or `DO NOT MERGE` (never a formal approval).
+   review on the PR ending `MERGE` or `DO NOT MERGE` (never an approving review: GitHub refuses one from the PR's
+   author, and merging does not need one).
 7. **Fix rounds** on `DO NOT MERGE` with fixable findings: fix on BRANCH under your lease (no new claim), re-run the
    tests, review again. **Two-round cap**; findings that survive go in the PR body and the item note.
 8. **Hand to the coordinator.** Read the PR's head SHA and BASE's SHA as reviewed, then
