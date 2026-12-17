@@ -106,7 +106,8 @@ runs: leases, the desk's escalation rules, the review gate and the *Invariants* 
   as Step 4.4 says): clear the block (`update_item` status `todo`, `blockedReason` null,
   with its etag) and `claim {key, session:"<run>-land-<key>"}` first (`lease-held`: stop and reconcile); then
   check the PR's current head SHA equals the row's `headSha` (a push after the review means the verdict is
-  stale: release `blocked` again and spawn a new landing under a fresh claim) and merge. Carry on with Step 4
+  stale: release `blocked` again and spawn a new landing under a fresh claim), that CI is green with 0 skipped and
+  the merge-tree against the base is clean, and merge. Carry on with Step 4
   (publish, verify, close out) under that lease. A merge the git host actually refuses goes to the close-out batch
   with the refusal text. `DO_NOT_MERGE` past the landing's two-round cap goes to the close-out batch with its findings.
 - **Deconflict.** At most N siblings live (lanes and landings together). Two siblings share a repository only
@@ -205,7 +206,8 @@ An older instance's `list_items` omits `blockedReason`: `get_item` each item it 
   batch (Step 6) so the owner sees why it is back.
 - **Still open, with a structured `MERGE` on its current head SHA:** it is ready, so land it as Step 4.4 says
   (a standalone `/merryn:run` or `/merryn:feature` may have opened it; who opened it does not matter). Clear the
-  block, claim it under its landing label, check the PR's head SHA still equals `landing.headSha`, merge, and
+  block, claim it under its landing label, check the PR's head SHA still equals `landing.headSha`, CI is green
+  with 0 skipped and the merge-tree is clean, merge, and
   carry on as the **Merged** case above does.
 - **Still open otherwise** (`DO_NOT_MERGE`, no verdict or an `UNREVIEWED:` note, a head that moved since the
   review, or a PR Step 4.4 holds): leave it blocked and put it in the close-out batch (Step 6) with its verdict and
@@ -372,8 +374,8 @@ domain in scope, or when the close-out reserve below says so.
 
 ## Step 6 — close-out (batch the owner, never drip)
 Reserve enough context to finish this step. One message to the owner, at most one per cycle, listing:
-- PRs a merge was refused on, or held by `--no-merge` or a reserved charter, with the reason and the review verdict
-  each carries. A ready PR is never on this list: it is merged.
+- PRs a merge was refused on, or held by `--no-merge`, a reserved charter or a decision in force, with the reason
+  and the review verdict each carries. A ready PR is never on this list: it is merged.
 - Actions only they can do: credentials (tokens, PATs, App keys), infrastructure writes when no permission rule
   covers them, money, DNS, anything irreversible.
 - Desk question keys at the threshold, each with its recommendation, and how to answer them at the desk:

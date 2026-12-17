@@ -136,8 +136,10 @@ Vocabulary: **project**, **domains** (each with a charter), **tickets** (a featu
    relied on.
    - `done` only when every criterion is met, survived review, and nothing is left to land (no PR, merge,
      publish or deploy still to come).
-   - after a merge: `done` with the merge commit when nothing else is left (where a release train publishes, the
-     train ships it; say so in the note), else `handoff` naming what remains (a publish, a pin bump).
+   - after a merge: `done` with the merge commit. A merge into `release` where a release train publishes is
+     landed: the train ships it, so say so in the note. A publish or pin bump still owed that this session cannot do
+     goes in the note and in a follow-up item on the domain; never `handoff` a merged item (`handoff` is only for
+     work with no PR yet, as below).
    - **a PR that waits** (point 9d): `outcome:"blocked", blockedReason:"awaiting merge of
      <PR URL>", landing:{prUrl, headSha, baseSha, verdict:"MERGE"|"DO_NOT_MERGE", reviewUrl, tests:{passed, failed,
      skipped}}`. A blocked feature is never pulled or claimed again by this run; the loop's Step 1 resumes it once
@@ -169,11 +171,12 @@ Built (key, what landed, commits, criteria met, PR URL and its review verdict), 
 filed), next. Last line, exactly one of:
 ```
 NEXT: feature <key> @<model>       # the next eligible feature, and the model its routing names
-BLOCKED: <keys> — awaiting merge of <PR URLs>  # the usual ending when this run's PRs are open; every key
+BLOCKED: <keys> — awaiting merge of <PR URLs>  # only for PRs that wait (point 9d), with why; every key
 BLOCKED: <key> — <seams and requests>
 DONE: features — nothing eligible
 ```
-When another feature is eligible and PRs are open, `NEXT:` still names it; list the open PRs in the report.
+When another feature is eligible and PRs wait, `NEXT:` still names it; list the waiting PRs in the report. A
+ready PR is merged before this line is written, so it never ends a run as `BLOCKED:`.
 
 ## Invariants
 - Never work a ticket you have not pulled; one live lease per session label; release always.

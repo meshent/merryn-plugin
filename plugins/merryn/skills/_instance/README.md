@@ -216,7 +216,7 @@ or `invalid-owner-title`), with a message naming what is wrong: fix the call and
 |---|---|---|---|
 | `list_changes` | pull requests and branches linked to work, newest first | read | `GET /changes` |
 | `list_releases` | deployments, releases and package publishes with what shipped | read | `GET /releases` |
-| `open_change` | open a pull request through the repository's git host and link it to items; merging stays with people | work | `POST /changes` |
+| `open_change` | open a pull request through the repository's git host and link it to items; it never merges (who merges follows the loop's merge rule: a ready PR merges without the owner) | work | `POST /changes` |
 
 ### Routing
 | tool | purpose | scope | REST |

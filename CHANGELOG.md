@@ -17,8 +17,11 @@ the same pull request, and adds its entry here.
   instead of listing it for the owner. Step 6 lists only PRs a merge was refused on or that `--no-merge`, a reserving
   charter or decision holds, with the reason. New invariant: "Ready PRs merge without the owner. 'Waiting on the owner
   to merge' is a fault to report, not a state to leave."
-- `/merryn:run` and `/merryn:feature` merge their own PR on `MERGE` (step d) and release `done` after the merge, or
-  `handoff` naming a publish still owed; feature's `unmerged` seams are landing work, not a person's decision.
+- `/merryn:run` and `/merryn:feature` merge their own PR on `MERGE` (step d) and release `done` after the merge (a
+  merge into `release` where a train publishes is landed; a publish still owed goes in the note and a follow-up item,
+  never a `handoff`). `BLOCKED: … awaiting merge` is only for a PR that waits, no longer the usual ending. Feature's
+  `unmerged` seams are landing work, not a person's decision. The instance contract's `open_change` row says the tool
+  never merges and who merges follows the loop's rule, instead of "merging stays with people".
   `/merryn:landing` still never merges (the coordinator does, without the owner), and the review contract says what
   makes a PR ready and who merges it.
 

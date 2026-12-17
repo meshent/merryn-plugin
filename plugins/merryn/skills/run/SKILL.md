@@ -143,10 +143,12 @@ One ticket at a time, up to `--max N` (default 3) or until context runs heavy or
       blockedReason `"awaiting merge of <PR URL>"` and the structured `landing` (point 7), and put the
       refusal text or the reason in the note.
 7. **Release, always** (in a `finally`, even on failure):
-   - `done` only when every acceptance criterion is met and nothing is left to land (no PR, merge, publish or
-     deploy still to come): `release {key, session, outcome:"done", commits:["<repo>@<sha>"], note}`.
-   - after a merge: `done` with the merge commit when nothing else is left (where a release train publishes, the
-     train ships it; say so in the note), else `handoff` naming what remains (a publish, a pin bump).
+   - `done` only when every acceptance criterion is met and nothing is left to land (no open PR, and no publish
+     or deploy still to come beyond what a release train ships): `release {key, session, outcome:"done", commits:["<repo>@<sha>"], note}`.
+   - after a merge: `done` with the merge commit. A merge into `release` where a release train publishes is
+     landed: the train ships it, so say so in the note. A publish or pin bump still owed that this session cannot do
+     goes in the note and in a follow-up item on the domain; never `handoff` a merged item (`handoff` is only for
+     work with no PR yet, as below).
    - **a PR that waits** (point 6d): `outcome:"blocked", blockedReason:"awaiting merge of <PR URL>",
      landing:{prUrl, headSha, baseSha, verdict:"MERGE"|"DO_NOT_MERGE", reviewUrl, tests:{passed, failed, skipped}}`,
      with the note. A blocked item is never pulled, so your own next `pull_work` does not re-take it; the loop's
@@ -184,11 +186,12 @@ Remove the worktree once its branch is pushed.
 ```
 NEXT: run <domain> @<model>      # tickets remain for a model; name the model the policy routes them to
 NEXT: groom <domain> @<model>    # queue empty or thin, only design or untiered tickets remain
-BLOCKED: <domain> — awaiting merge of <PR URLs>   # the usual ending when this run's PRs are open
+BLOCKED: <domain> — awaiting merge of <PR URLs>   # only for a PR that waits (point 6d), with why it waits
 BLOCKED: <domain> — <reason>     # needs a decision, a publish or anything the charter forbids here
 DONE: <domain>                   # nothing left in the queue
 ```
-When tickets remain for a model and PRs are open, `NEXT:` still names the next run; list the open PRs in the reply.
+When tickets remain for a model and PRs wait, `NEXT:` still names the next run; list the waiting PRs in the reply.
+A ready PR is merged before this line is written, so it never ends a run as `BLOCKED:`.
 Emit `BLOCKED:`, never `NEXT:`, when the next step needs a person: a wrong `NEXT:` makes an unattended loop spin.
 
 ## Invariants
